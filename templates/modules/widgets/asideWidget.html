@@ -115,10 +115,8 @@
 
         <ul
           class="joe_aside__item-contain"
-          th:if="${theme.config.basic.comment_option == 'default'} or ${#strings.trim(theme.config.basic.waline.waline_serverURL) ==''}"
         >
           <th:block
-            th:if="${theme.config.basic.comment_option == 'default'} or ${#strings.trim(theme.config.basic.waline.waline_serverURL) ==''}"
             th:each="result : ${commentFinder.list(null,1,new_reply_data.show_newreply_num)}"
           >
             <!--th:data-src="${result.owner.avatar ?: (theme.config.blogger.default_avatar ?: '/themes/theme-Joe6/assets/img/transparent-placeholder.png')}"-->
@@ -176,65 +174,6 @@
             </li>
           </th:block>
         </ul>
-        <th:block
-          th:if="${theme.config.basic.comment_option == 'waline'} and ${#strings.trim(theme.config.basic.waline.waline_serverURL) !=''}"
-        >
-          <ul class="joe_aside__item-contain" id="waline-recent"></ul>
-          <style>
-            .reply img {
-              display: inline-block;
-              height: 24px;
-              max-width: 100%;
-            }
-          </style>
-          <script type="module" th:inline="javascript">
-            import { RecentComments } from /*[[${theme.config.basic.waline.waline_js_leaving}]]*/ '';
-
-            RecentComments({
-              serverURL: /*[[${theme.config.basic.waline.waline_serverURL}]]*/ '',
-              count: /*[[${new_reply_data.show_newreply_num}]]*/ 5,
-            }).then(({ comments }) => {
-              document.getElementById('waline-recent').innerHTML = comments
-                .map((comment) => {
-                  const commentContent = document.createElement('div');
-                  let commentText = '';
-                  commentContent.innerHTML = comment.comment;
-                  const hasAnchor = commentContent.querySelector('a') !== null;
-                  if (hasAnchor) {
-                    commentText = commentContent.textContent;
-                  } else {
-                    commentText = commentContent.outerHTML || commentContent.textContent;
-                  }
-
-                  const timestamp = new Date(comment.time);
-
-                  // 获取年、月、日、时、分、秒
-                  const year = timestamp.getFullYear();
-                  const month = timestamp.getMonth() + 1; // 月份是从0开始的，所以要加1
-                  const day = timestamp.getDate();
-                  const hours = timestamp.getHours();
-                  const minutes = timestamp.getMinutes();
-                  const seconds = timestamp.getSeconds();
-
-                  // 构建日期时间字符串
-                  const commentTime = `${year}-${month < 10 ? '0' : ''}${month}-${day < 10 ? '0' : ''}${day} ${hours < 10 ? '0' : ''}${hours}:${minutes < 10 ? '0' : ''}${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
-
-                  return `<li class="item">
-                    <div class="user">
-                        <img width="35" height="35" class="avatar lazyload" data-src="${comment.avatar || '/themes/theme-Joe6/assets/img/transparent-placeholder.png'}" src="${ThemeConfig.lazyload_avatar}"  alt="头像" data-text-avatar="${comment.nick}" onload="Joe.loadedPlaceholderReplaceImg(this, 'AvatarImg')" onerror="Joe.errorImg(this, 'ErrAvatarImg')" />
-                        <div class="info">
-                            <div class="author">${comment.nick}</div>
-                            <span class="date">${commentTime}</span>
-                        </div>
-                    </div>
-                    <div class="reply">
-                    <a href="${comment.url}" class="link aside-reply-content">${commentText}</a>
-                    </div>`;
-                })
-                .join('');
-            });
-          </script>
-        </th:block>
       </section>
     </th:block>
   </th:block>
