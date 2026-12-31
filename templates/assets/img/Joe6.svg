@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Halo Theme Joe6</title>
+  <desc id="desc">Joe6, a continued-maintenance edition of the Joe3 Halo theme.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7faff"/>
+      <stop offset="1" stop-color="#e8f0fe"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4285f4"/>
+      <stop offset="1" stop-color="#1a73e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" rx="34" fill="url(#bg)"/>
+  <circle cx="1010" cy="105" r="210" fill="#d7e6ff" opacity=".55"/>
+  <circle cx="1120" cy="520" r="250" fill="#dce9ff" opacity=".55"/>
+  <rect x="94" y="88" width="1012" height="454" rx="28" fill="#fff" opacity=".88"/>
+  <rect x="142" y="142" width="12" height="108" rx="6" fill="url(#accent)"/>
+  <text x="190" y="232" fill="#172b4d" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="104" font-weight="750" letter-spacing="-4">Joe6</text>
+  <text x="196" y="294" fill="#52647e" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="30" font-weight="600" letter-spacing="2">HALO BLOG THEME</text>
+  <path d="M196 342h808" stroke="#e6edf7" stroke-width="2"/>
+  <text x="196" y="404" fill="#34445d" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="27">Built on Joe3 · Maintained and improved</text>
+  <text x="196" y="450" fill="#718096" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21">Compatibility · Bug fixes · Resource cleanup</text>
+  <rect x="196" y="478" width="142" height="5" rx="2.5" fill="url(#accent)"/>
+</svg>
