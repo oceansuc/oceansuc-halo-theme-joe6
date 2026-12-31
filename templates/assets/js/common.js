@@ -203,8 +203,8 @@ const commonContext = {
 						Qmsg.success("复制成功！");
 					};
 					span.on("click", function (event) {
-						e.preventDefault();
-						e.stopPropagation();
+						event.preventDefault();
+						event.stopPropagation();
 						copyCode().catch(() => Qmsg.info("复制失败，请检查浏览器剪贴板权限"));
 					});
 					span.on("keydown", function (event) {
