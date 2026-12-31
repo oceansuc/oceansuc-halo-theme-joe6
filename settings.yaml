@@ -1,7 +1,7 @@
 apiVersion: v1alpha1
 kind: Setting
 metadata:
-  name: theme-Joe6-setting
+  name: theme-Joe-setting
 spec:
   forms:
     - group: basic
@@ -143,15 +143,15 @@ spec:
           id: mode_color_light
           key: mode_color_light
           label: 主题色（浅色）
-          value: '#1A73E8'
-          help: '浅色主题色色值，默认#1A73E8'
+          value: '#fb6c28'
+          help: '浅色主题色色值，默认#fb6c28'
         - $formkit: color
           name: mode_color_dark
           id: mode_color_dark
           key: mode_color_dark
           label: 主题色（暗黑）
-          value: '#1A73E8'
-          help: '暗黑主题色色值，默认#1A73E8'
+          value: '#9999ff'
+          help: '暗黑主题色色值，默认#9999ff'
         - $formkit: switch
           value: false
           name: enable_background_light
@@ -277,7 +277,7 @@ spec:
           id: lazyload_thumbnail
           key: lazyload_thumbnail
           label: 文章预载图
-          value: '/themes/theme-Joe6/assets/img/lazyload.svg'
+          value: '/themes/theme-Joe3/assets/img/lazyload.gif'
           help: '文章配图加载出来之前展示的图片，体积尽可能的小'
         - $formkit: attachment
           name: post_thumbnail
@@ -291,7 +291,7 @@ spec:
           id: fallback_thumbnail
           key: fallback_thumbnail
           label: 文章错误缺省图
-          value: '/themes/theme-Joe6/assets/img/default-thumbnail.svg'
+          value: '/themes/theme-Joe3/assets/img/default_thumbnail.png'
           help: '文章图片加载出错时生效，可使用占位图服务（350*200）'
         - $formkit: switch
           value: false
@@ -639,13 +639,13 @@ spec:
           id: loading_bar_color
           key: loading_bar_color
           label: 加载条颜色
-          value: '#1A73E8'
+          value: '#fb6c28'
         - $formkit: color
           name: scrollbar_color
           id: scrollbar_color
           key: scrollbar_color
           label: 滚动条颜色
-          value: '#1A73E8'
+          value: '#fb6c28'
         - $formkit: text
           if: '$get(enable_loading_bar).value'
           name: scrollbar_width
@@ -682,11 +682,9 @@ spec:
           id: link_behavior
           key: link_behavior
           label: 链接跳转行为（全局-内容区域）
-          value: 'smart'
-          help: '智能模式：站内链接当前页打开，外链新标签打开；也可保留原有默认、当前页、新标签行为。仅作用于内容区域，不包含导航条和页脚。'
+          value: 'default'
+          help: '配置网站 “内容区域（不包含导航条和页脚）” 的 a 标签跳转行为，暂时提供 3 种供选择【默认：遵循主题默认行为；当前页：在当前页打开链接；新标签：在新标签页中打开链接】'
           options:
-            - value: smart
-              label: 智能（站内当前页 / 外链新标签）
             - value: default
               label: 默认
             - value: current
@@ -905,7 +903,7 @@ spec:
           id: banner_lazyload_img
           key: banner_lazyload_img
           label: 图片预载图
-          value: '/themes/theme-Joe6/assets/img/lazyload-wide.svg'
+          value: '/themes/theme-Joe3/assets/img/lazyload_h.gif'
           help: '轮播图默认为懒加载，这里可以为banner图设置加载完之前的加载图（体积尽可能的小）'
     - group: beauty
       label: 美化
@@ -1088,7 +1086,7 @@ spec:
           id: lazyload_avatar
           key: lazyload_avatar
           label: 头像预载图
-          value: '/themes/theme-Joe6/assets/svg/spinner-preloader.svg'
+          value: '/themes/theme-Joe3/assets/svg/spinner-preloader.svg'
           help: '头像加载出来之前展示的图片'
         - $formkit: attachment
           name: avatar
@@ -1102,7 +1100,7 @@ spec:
           id: default_avatar
           key: default_avatar
           label: 默认头像
-          value: '/themes/theme-Joe6/assets/img/peeps-avatar.png'
+          value: '/themes/theme-Joe3/assets/img/peeps-avatar.png'
           help: '用于头像未设置或加载出错时显示的图片，设置为空，会随机根据当前博主名字随机生成一张首字符的渐变色图片（注意：主题优先使用后台配置的头像，当后台未配置头像或头像加载出错才会用这里设置的图片。此处是有默认值的）'
         - $formkit: text
           name: generate_avatar_opts
@@ -2109,7 +2107,7 @@ spec:
           key: progress_bar_bgc
           if: '$get(enable_progress_bar).value === true'
           label: 进度条背景色
-          value: '#1A73E8'
+          value: '#fb6c28'
           help: '浏览进度条的背景色'
         - $formkit: switch
           name: enable_toc
@@ -2629,7 +2627,7 @@ spec:
           id: links_default_logo
           key: links_default_logo
           label: 友链默认 logo
-          value: '/themes/theme-Joe6/assets/img/default_links_logo.png'
+          value: '/themes/theme-Joe3/assets/img/default_links_logo.png'
           help: '用于友链 logo 未设置或加载出错时显示的图片，设置为空，会随机根据当前博主名字随机生成一张首字符的渐变色图片'
         - $formkit: switch
           name: enable_links_comment
@@ -3182,6 +3180,13 @@ spec:
       label: 自定义
       formSchema:
         - $formkit: attachment
+          name: favicon
+          id: favicon
+          key: favicon
+          label: 自定义favicon
+          value: ''
+          help: '覆盖博客默认的favicon图标，尺寸64*64，格式jpg、png等'
+        - $formkit: attachment
           name: custom_font
           id: custom_font
           key: custom_font
@@ -3195,6 +3200,37 @@ spec:
           label: 字体图标链接
           value: ''
           help: '填入iconfont生成的图标链接，无需link标签，将插入head标签尾部'
+        - $formkit: code
+          name: custom_css
+          id: custom_css
+          key: custom_css
+          label: 自定义CSS
+          value: ''
+          help: '已不再生效，请使用 Halo 自带的代码注入代替，https://docs.halo.run/user-guide/settings#%E4%BB%A3%E7%A0%81%E6%B3%A8%E5%85%A5'
+          language: css
+        - $formkit: code
+          name: custom_js_head
+          id: custom_js_head
+          key: custom_js_head
+          label: 自定义JS（head）
+          value: ''
+          help: '已不再生效，请使用 Halo 自带的代码注入代替，https://docs.halo.run/user-guide/settings#%E4%BB%A3%E7%A0%81%E6%B3%A8%E5%85%A5'
+          language: javascript
+        - $formkit: text
+          name: custom_external_js_body
+          id: custom_external_js_body
+          key: custom_external_js_body
+          label: 外部JS链接（body）
+          value: ''
+          help: '已不再生效，请使用 Halo 自带的代码注入代替，https://docs.halo.run/user-guide/settings#%E4%BB%A3%E7%A0%81%E6%B3%A8%E5%85%A5'
+        - $formkit: code
+          name: custom_js_body
+          id: custom_js_body
+          key: custom_js_body
+          label: 自定义JS（body）
+          value: ''
+          help: '已不再生效，请使用 Halo 自带的代码注入代替，https://docs.halo.run/user-guide/settings#%E4%BB%A3%E7%A0%81%E6%B3%A8%E5%85%A5'
+          language: javascript
         - $formkit: switch
           name: show_loaded_time
           id: show_loaded_time
@@ -3227,7 +3263,15 @@ spec:
           name: check_baidu_collect
           id: check_baidu_collect
           key: check_baidu_collect
-          label: 显示百度手动提交入口
+          label: 检查百度收录情况
+        - $formkit: text
+          if: '$get(check_baidu_collect).value == true'
+          name: baidu_token
+          id: baidu_token
+          key: baidu_token
+          label: 百度推送Token
+          value: ''
+          help: '文章页未收录时会自动将当前链接推送给百度加快收录，Token在百度收录平台注册账号获取（必须启用“检查百度收录”并填入token才生效），https://ziyuan.baidu.com/linksubmit'
         - $formkit: switch
           name: enable_console_theme
           id: enable_console_theme

@@ -1,23 +1,23 @@
 apiVersion: theme.halo.run/v1alpha1
 kind: Theme
 metadata:
-  name: theme-Joe6
+  name: theme-Joe3
   annotations:
     # Add supports for Halo App Store
     # https://www.halo.run/store/apps/app-ZxiPb
     'store.halo.run/app-id': 'app-ZxiPb'
 spec:
-  displayName: Theme Joe6
+  displayName: Theme Joe3
   author:
     name: Jiewenhuang
     website: 'https://www.jiewen.run'
   description: Halo 2.0主题 Joe3
   logo: 'https://wmimg.com/i/70/2023/08/64d3c41d5bde2.webp'
   homepage: 'https://www.jiewen.run'
-  repo: 'https://github.com/oceansuc/oceansuc-halo-theme-joe6'
-  settingName: 'theme-Joe6-setting'
-  configMapName: 'theme-Joe6-configMap'
-  version: '1.6.0'
+  repo: 'https://github.com/jiewenhuang/halo-theme-joe3.0'
+  settingName: 'theme-Joe-setting'
+  configMapName: 'theme-Joe-configMap'
+  version: '1.5.0'
   requires: '>=2.22.2'
   customTemplates:
     page:
