@@ -23,6 +23,7 @@
 文档：部分配置请参考 [Joe3不完全使用指导指南](https://www.jiewen.run/archives/joe3use)
 > Joe6 是基于 [Joe3.0](https://github.com/jiewenhuang/halo-theme-joe3.0) 源码进行维护升级的 Halo 博客主题，保留原有主要布局、样式和功能，并修复部分稳定性问题、资源路径和设置项。  
 > Joe3.0 由 [halo-theme-joe2.0](https://github.com/qinhua/halo-theme-joe2.0) 适配而来，感谢上游项目及原作者的贡献。
+> Joe6 使用独立的主题、设置和 ConfigMap 标识，可与原版 Joe3 并行安装，不会复用 Joe3 的主题配置。
 
 ## 安裝
 
