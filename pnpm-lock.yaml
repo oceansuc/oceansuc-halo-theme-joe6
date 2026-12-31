@@ -10,9 +10,6 @@ importers:
       '@halo-dev/theme-package-cli':
         specifier: ^1.0.0
         version: 1.0.0
-      '@waline/client':
-        specifier: ^2.15.8
-        version: 2.15.8
       husky:
         specifier: ^9.1.7
         version: 9.1.7
