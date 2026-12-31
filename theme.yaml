@@ -13,7 +13,7 @@ spec:
   repo: 'https://github.com/oceansuc/oceansuc-halo-theme-joe6'
   settingName: 'theme-Joe6-setting'
   configMapName: 'theme-Joe6-configMap'
-  version: '1.6.0'
+  version: '1.6.1'
   requires: '>=2.22.2'
   customTemplates:
     page:
