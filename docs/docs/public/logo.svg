@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Joe6</title>
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4285f4"/>
+      <stop offset="1" stop-color="#1a73e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="58" fill="url(#blue)"/>
+  <path d="M103 58h55v111c0 30-18 47-49 47-17 0-31-5-43-15l25-34c5 5 10 8 17 8 9 0 14-5 14-16V93h-19z" fill="#fff"/>
+  <circle cx="181" cy="179" r="24" fill="#fff" opacity=".18"/>
+  <text x="181" y="188" fill="#fff" font-family="Arial,sans-serif" font-size="27" font-weight="700" text-anchor="middle">6</text>
+</svg>
