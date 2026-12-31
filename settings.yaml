@@ -3080,7 +3080,8 @@ spec:
           name: enable_busuanzi
           id: enable_busuanzi
           key: enable_busuanzi
-          label: 展示访问量数据
+          label: 展示全站访问量
+          help: '使用 Halo 原生统计数据，不依赖第三方服务；仅展示全站累计访问量。'
 
     - group: custom
       label: 自定义

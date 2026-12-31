@@ -91,12 +91,7 @@
     <!-- ===== 引入页面级js end ===== -->
 
     <!-- ===== 引入脚本 start ===== -->
-
-    <th:block th:if="${theme.config.footer.enable_busuanzi}">
-      <!-- 卜算子 -->
-      <script defer src="https://cn.vercount.one/js"></script>
-    </th:block>
-
+    <!-- 访问量由 Halo 原生 SiteStatsFinder 提供，无需加载第三方统计脚本。 -->
     <!-- ===== 引入脚本 end =====-->
     <th:block th:if="${theme.config.other.enable_debug}">
       <!-- vconsole -->
