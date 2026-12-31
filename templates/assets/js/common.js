@@ -583,12 +583,12 @@ const commonContext = {
 
 	/* 初始化3D标签云 */
 	init3dTag() {
-		this.init3dCloud('tag');
+		commonContext.init3dCloud('tag');
 	},
 
 	/* 初始化3D分类云 */
 	init3dCategory() {
-		this.init3dCloud('category');
+		commonContext.init3dCloud('category');
 	},
 
 	/* 搜索框弹窗 */
