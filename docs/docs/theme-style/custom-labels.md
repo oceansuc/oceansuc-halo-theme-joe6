@@ -11,7 +11,7 @@
 
 
 ```
-`halo-theme-joe2.0`
+`theme-Joe6`
 ```
 
 ## 代码块
