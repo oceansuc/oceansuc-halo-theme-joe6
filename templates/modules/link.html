@@ -156,11 +156,6 @@
         th:href="${source_link+'/assets/lib/fancybox/jquery.fancybox.min.css'}"
       />
     </th:block>
-    <link
-      th:if="${theme.config.basic.comment_option == 'waline'} and ${#strings.trim(theme.config.basic.waline.waline_serverURL) !=''}"
-      rel="stylesheet"
-      th:href="${theme.config.basic.waline.waline_css}"
-    />
     <th:block
       th:if="${theme.config.other.enable_clean_mode != true} and ${theme.config.theme.cursor_skin != 'off'}"
     >
