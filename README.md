@@ -1,12 +1,12 @@
 
-<h1 align="center"> Halo Theme Joe3  </h1>
+<h1 align="center"> Halo Theme Joe6  </h1>
 
 <p class="badge-row" align="center">
   <a href="https://halo.run" target="_blank">
-    <img src="https://img.shields.io/badge/dynamic/yaml?label=Halo&query=%24.spec.require&url=https://raw.githubusercontent.com/jiewenhuang/halo-theme-joe3.0/main/theme.yaml&color=113,195,71" alt="Halo"/>
+    <img src="https://img.shields.io/badge/dynamic/yaml?label=Halo&query=%24.spec.require&url=https://raw.githubusercontent.com/oceansuc/oceansuc-halo-theme-joe6/main/theme.yaml&color=113,195,71" alt="Halo"/>
   </a>
-  <a href="https://github.com/jiewenhuang/halo-theme-joe3.0/releases" target="_blank">
-    <img src="https://img.shields.io/github/v/release/jiewenhuang/halo-theme-joe3.0" alt="Release"/>
+  <a href="https://github.com/oceansuc/oceansuc-halo-theme-joe6/releases" target="_blank">
+    <img src="https://img.shields.io/github/v/release/oceansuc/oceansuc-halo-theme-joe6" alt="Release"/>
   </a>
   <a href="https://halo.run" target="_blank">
     <img src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-orange" alt="License"/>
@@ -18,16 +18,16 @@
 <img width="100%" src="https://wmimg.com/i/70/2023/08/64d3c41d5bde2.webp">
 </p>
 
-预览：[Jiewen's Blog](https://www.jiewen.run/?preview-theme=theme-Joe3)
+上游主题预览：[Jiewen's Blog](https://www.jiewen.run/?preview-theme=theme-Joe3)
 
 文档：部分配置请参考 [Joe3不完全使用指导指南](https://www.jiewen.run/archives/joe3use)
-> halo-theme-Joe3 是一款 [Halo2.0](https://halo.run/) 的博客主题  
-> 由[halo-theme-joe2.0](https://github.com/qinhua/halo-theme-joe2.0)适配而来，感谢原作者的无私奉献
+> Joe6 是基于 [Joe3.0](https://github.com/jiewenhuang/halo-theme-joe3.0) 源码进行维护升级的 Halo 博客主题，保留原有主要布局、样式和功能，并修复部分稳定性问题、资源路径和设置项。  
+> Joe3.0 由 [halo-theme-joe2.0](https://github.com/qinhua/halo-theme-joe2.0) 适配而来，感谢上游项目及原作者的贡献。
 
 ## 安裝
 
 ### 下载安装
-下载[releases](https://github.com/jiewenhuang/halo-theme-joe3.0/releases)或者直接[下载代码](https://github.com/jiewenhuang/halo-theme-joe3.0)，通过 Halo Console 后台主题安装处上传即可。
+下载[Joe6 Releases](https://github.com/oceansuc/oceansuc-halo-theme-joe6/releases)或者直接[下载 Joe6 源码](https://github.com/oceansuc/oceansuc-halo-theme-joe6)，通过 Halo Console 后台主题安装处上传即可。
 
 ## 使用说明
 > 1、首次使用请先把主题所有配置保存一遍  
