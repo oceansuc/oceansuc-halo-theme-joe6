@@ -24,5 +24,4 @@ node_modules
 .gradle
 
 dist
-templates/assets/css/min/
 templates/assets/js/min/
