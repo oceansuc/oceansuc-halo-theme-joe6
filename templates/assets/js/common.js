@@ -169,16 +169,50 @@ const commonContext = {
 						$this.parent("pre").toggleClass("close");
 					});
 				}
-				// 代码复制
+				// 代码复制：优先使用 Clipboard API，失败时回退到 execCommand
 				if (ThemeConfig.enable_code_copy) {
-					const text = $item.find('code[class*="language-"]').text();
 					const span = $(
-						"<span class=\"copy-button\"><i class=\"joe-font joe-icon-copy\" title=\"复制代码\"></i></span>"
+						"<span class=\"copy-button\" role=\"button\" tabindex=\"0\" aria-label=\"复制代码\"><i class=\"joe-font joe-icon-copy\" title=\"复制代码\"></i></span>"
 					);
-					new ClipboardJS(span[0], {
-						// text: () => text + "\r\n\r\n" + ThemeConfig.copy_right_text,
-						text: () => text,
-					}).on("success", () => Qmsg.success("复制成功！"));
+					const copyCode = async () => {
+						const code = $item.find("code").first()[0];
+						const text = code ? code.textContent : "";
+						if (!text) {
+							Qmsg.info("代码内容为空");
+							return;
+						}
+						try {
+							if (navigator.clipboard && window.isSecureContext) {
+								await navigator.clipboard.writeText(text);
+							} else {
+								throw new Error("Clipboard API unavailable");
+							}
+						} catch (_) {
+							const textarea = document.createElement("textarea");
+							textarea.value = text;
+							textarea.setAttribute("readonly", "");
+							textarea.style.position = "fixed";
+							textarea.style.opacity = "0";
+							document.body.appendChild(textarea);
+							textarea.select();
+							textarea.setSelectionRange(0, textarea.value.length);
+							const copied = document.execCommand("copy");
+							document.body.removeChild(textarea);
+							if (!copied) throw new Error("Copy command failed");
+						}
+						Qmsg.success("复制成功！");
+					};
+					span.on("click", function (event) {
+						e.preventDefault();
+						e.stopPropagation();
+						copyCode().catch(() => Qmsg.error("复制失败，请检查浏览器剪贴板权限"));
+					});
+					span.on("keydown", function (event) {
+						if (event.key === "Enter" || event.key === " ") {
+							event.preventDefault();
+							copyCode().catch(() => Qmsg.error("复制失败，请检查浏览器剪贴板权限"));
+						}
+					});
 					$item.addClass("c_copy").append(span);
 				}
 			}
