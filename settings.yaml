@@ -277,7 +277,7 @@ spec:
           id: lazyload_thumbnail
           key: lazyload_thumbnail
           label: 文章预载图
-          value: '/themes/theme-Joe6/assets/img/lazyload.gif'
+          value: '/themes/theme-Joe6/assets/img/lazyload.svg'
           help: '文章配图加载出来之前展示的图片，体积尽可能的小'
         - $formkit: attachment
           name: post_thumbnail
@@ -291,7 +291,7 @@ spec:
           id: fallback_thumbnail
           key: fallback_thumbnail
           label: 文章错误缺省图
-          value: '/themes/theme-Joe6/assets/img/default_thumbnail.png'
+          value: '/themes/theme-Joe6/assets/img/default-thumbnail.svg'
           help: '文章图片加载出错时生效，可使用占位图服务（350*200）'
         - $formkit: switch
           value: false
@@ -905,7 +905,7 @@ spec:
           id: banner_lazyload_img
           key: banner_lazyload_img
           label: 图片预载图
-          value: '/themes/theme-Joe6/assets/img/lazyload_h.gif'
+          value: '/themes/theme-Joe6/assets/img/lazyload-wide.svg'
           help: '轮播图默认为懒加载，这里可以为banner图设置加载完之前的加载图（体积尽可能的小）'
     - group: beauty
       label: 美化
@@ -3182,7 +3182,6 @@ spec:
       label: 自定义
       formSchema:
         - $formkit: attachment
-                  - $formkit: attachment
           name: custom_font
           id: custom_font
           key: custom_font
@@ -3196,21 +3195,6 @@ spec:
           label: 字体图标链接
           value: ''
           help: '填入iconfont生成的图标链接，无需link标签，将插入head标签尾部'
-        - $formkit: text
-          name: custom_external_js_body
-          id: custom_external_js_body
-          key: custom_external_js_body
-          label: 外部JS链接（body）
-          value: ''
-          help: '已不再生效，请使用 Halo 自带的代码注入代替，https://docs.halo.run/user-guide/settings#%E4%BB%A3%E7%A0%81%E6%B3%A8%E5%85%A5'
-        - $formkit: code
-          name: custom_js_body
-          id: custom_js_body
-          key: custom_js_body
-          label: 自定义JS（body）
-          value: ''
-          help: '已不再生效，请使用 Halo 自带的代码注入代替，https://docs.halo.run/user-guide/settings#%E4%BB%A3%E7%A0%81%E6%B3%A8%E5%85%A5'
-          language: javascript
         - $formkit: switch
           name: show_loaded_time
           id: show_loaded_time
