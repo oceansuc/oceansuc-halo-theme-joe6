@@ -1042,8 +1042,6 @@ const commonContext = {
 !(function () {
 	const omits = [
 		"loadingBar",
-		"init3dTag",
-		"init3dCategory",
 		"foldCode",
 		"loadMouseEffect",
 		"loadBackdropEffect",
