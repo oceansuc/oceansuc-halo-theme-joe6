@@ -15,17 +15,8 @@
       >
         <li class="post-operate-comment">
           <i class="joe-font joe-icon-message"></i>
-          <th:block
-            th:if="${post.stats.comment gt 0} and (${theme.config.basic.comment_option == 'default'} or ${#strings.trim(theme.config.basic.waline.waline_serverURL) ==''})"
-          >
+          <th:block th:if="${post.stats.comment gt 0}">
             <span class="visible">[[${post.stats.comment}]]</span>
-          </th:block>
-          <th:block
-            th:if="${theme.config.basic.comment_option == 'waline'} and ${#strings.trim(theme.config.basic.waline.waline_serverURL) !=''}"
-          >
-            <span class="visible waline-comment-count" th:data-path="@{${post.status.permalink}}"
-              >0</span
-            >
           </th:block>
         </li>
       </th:block>
