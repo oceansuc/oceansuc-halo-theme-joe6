@@ -103,14 +103,19 @@
       <script th:src="${source_link+'/assets/lib/vconsole/vconsole.min.js'}"></script>
     </th:block>
 
-    <!--搜索点击-->
+    <!-- 搜索入口：在点击时再检查 Halo SearchWidget，避免页脚组件加载顺序导致事件未绑定 -->
     <script>
-      const searchButton = document.getElementById('halo-search');
-      if (searchButton && typeof SearchWidget !== 'undefined' && typeof SearchWidget.open === 'function') {
-        searchButton.addEventListener('click', function () {
+      document.addEventListener('click', function (event) {
+        const trigger = event.target.closest('#halo-search, .joe-search-trigger');
+        if (!trigger) return;
+
+        event.preventDefault();
+        if (typeof SearchWidget !== 'undefined' && typeof SearchWidget.open === 'function') {
           SearchWidget.open();
-        });
-      }
+        } else {
+          console.error('[Joe6] Halo SearchWidget 尚未加载，无法打开搜索框。');
+        }
+      });
     </script>
 
     <!--    大图配置-->
