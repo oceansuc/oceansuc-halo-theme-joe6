@@ -29,7 +29,9 @@
     >
       <script th:src="${source_link+'/assets/lib/vue@2.6.10/vue.min.js'}"></script>
     </th:block>
-    <script th:src="${source_link+'/assets/lib/fancybox/jquery.fancybox.min.js'}"></script>
+    <th:block th:if="${htmlType == 'post' or htmlType == 'journals' or htmlType == 'sheet'}">
+      <script th:src="${source_link+'/assets/lib/fancybox/jquery.fancybox.min.js'}"></script>
+    </th:block>
     <th:block
       th:each="aside : ${theme.config.aside.enable_outpost_aside}"
       th:if="${aside.template_aside == 'enable_music_player'} or ${htmlType =='post'}"
