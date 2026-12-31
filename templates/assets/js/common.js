@@ -1059,7 +1059,11 @@ const commonContext = {
 			commonContext[omits[0]]();
 		} else {
 			omits.forEach(
-				(c) => c !== "loadingBar" && commonContext[c] && commonContext[c]()
+				(c) => {
+				if (c === "loadingBar") return;
+				const initializer = commonContext[c];
+				if (typeof initializer === "function") initializer();
+			}
 			);
 		}
 	});
