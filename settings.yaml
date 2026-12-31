@@ -23,9 +23,6 @@ spec:
               label: 浅色模式
             - value: dark
               label: 暗黑模式
-        - $formkit: alert
-          label: 评论系统
-          value: '使用 Halo 原生评论组件，评论管理、审核和通知由 Halo 负责。'
         - $formkit: radio
           name: enable_source_link
           id: enable_source_link
