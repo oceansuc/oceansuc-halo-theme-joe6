@@ -84,7 +84,7 @@
       <script th:src="${source_link+'/assets/lib/draggabilly/draggabilly.min.js'}"></script>
       <script th:src="${source_link+'/assets/js/min/leaving.min.js'}"></script>
     </th:block>
-    <th:block th:if="${theme.config.beauty.enable_big_banner}">
+    <th:block th:if="${htmlType == 'index' and theme.config.beauty.enable_big_banner}">
       <script th:src="${source_link+'/assets/js/min/beauty.min.js'}"></script>
     </th:block>
 
@@ -114,7 +114,7 @@
     </script>
 
     <!--    大图配置-->
-    <script th:inline="javascript" th:if="${theme.config.beauty.enable_big_banner}">
+    <script th:inline="javascript" th:if="${htmlType == 'index' and theme.config.beauty.enable_big_banner}">
       // 以下配置参数均为默认值
       new EvanBigBanner({
         followMode: false, // 跟随模式
