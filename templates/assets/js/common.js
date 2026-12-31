@@ -205,92 +205,13 @@ const commonContext = {
 			});
 		}
 	},
-	/* 获取页面百度收录情况 */
+	/* 百度手动提交入口：不通过第三方代理检查或转发 Token */
 	initBaidu() {
-		if (!ThemeConfig.check_baidu_collect || !$("#joe_baidu_record").length)
-			return;
-		Utils.request({
-			url: ThemeConfig.BASE_URL + "/halo-api/bd/iscollect",
-			method: "GET",
-			returnRaw: true,
-			data: {
-				url: ThemeConfig.blog_url + window.location.pathname,
-			},
-		})
-			.then((res) => {
-				if (res.data && res.data.collected) {
-					$("#joe_baidu_record").css("color", "#67c23a").html("已收录");
-				} else {
-					/* 如果填写了Token，则自动推送给百度 */
-					if (ThemeConfig.baidu_token) {
-						$("#joe_baidu_record").html(
-							"<span style=\"color: #e6a23c\">未收录，推送中...</span>"
-						);
-						let _timer = setTimeout(function () {
-							Utils.request({
-								url: ThemeConfig.BASE_URL + "/halo-api/bd/push",
-								method: "POST",
-								returnRaw: true,
-								data: {
-									site: ThemeConfig.blog_url,
-									token: ThemeConfig.baidu_token,
-									urls: window.location.href,
-								},
-							})
-								.then((res) => {
-									if (res.data.success === 0) {
-										$("#joe_baidu_record").html(
-											"<span style=\"color: #f56c6c\">推送失败，请检查！</span>"
-										);
-									} else {
-										$("#joe_baidu_record").html(
-											"<span style=\"color: #67c23a\">推送成功！</span>"
-										);
-									}
-								})
-								.catch((err) => {
-									console.log(err);
-								});
-							clearTimeout(_timer);
-							_timer = null;
-						}, 1000);
-					} else {
-						const url = `https://ziyuan.baidu.com/linksubmit/url?sitename=${encodeURI(
-							window.location.href
-						)}`;
-						$("#joe_baidu_record").html(
-							`<a target="_blank" href="${url}" rel="noopener noreferrer nofollow" style="color: #f56c6c">未收录，提交收录</a>`
-						);
-					}
-				}
-			})
-			.catch((err) => {
-				console.log(err);
-			});
-	},
-	/* 音乐播放器 */
-	initMusic() {
-		if (!ThemeConfig.enable_global_music_player) return;
-		Utils.request({
-			url: `${ThemeConfig.music_api}?server=${ThemeConfig.music_source}&type=${ThemeConfig.music_player_type}&id=${ThemeConfig.music_list_id}`,
-			type: "GET",
-			returnRaw: true,
-		})
-			.then((res) => {
-				new APlayer({
-					container: document.getElementById("global-aplayer"),
-					fixed: true,
-					lrcType: 0,
-					theme: ThemeConfig.music_player_theme,
-					autoplay: ThemeConfig.music_auto_play,
-					volume: ThemeConfig.music_player_volume,
-					loop: ThemeConfig.music_loop_play,
-					audio: res,
-				});
-			})
-			.catch((err) => {
-				console.log(err);
-			});
+		if (!ThemeConfig.check_baidu_collect || !$("#joe_baidu_record").length) return;
+		const submitUrl = `https://ziyuan.baidu.com/linksubmit/url?sitename=${encodeURIComponent(ThemeConfig.blog_url)}`;
+		$("#joe_baidu_record").html(
+			`<a target="_blank" href="${submitUrl}" rel="noopener noreferrer nofollow" style="color: #1A73E8">提交百度收录</a>`
+		);
 	},
 	/* 渲染PDF */
 	initPDF() {
@@ -511,19 +432,22 @@ const commonContext = {
 
 			$allLink.each(function () {
 				const $this = $(this);
-				const curHref=$this.attr("href");
-				if(!curHref.includes("javascript:;")){
-					let target = "";
-					target =
-          ThemeConfig.link_behavior === "new" &&
-          !$this.attr("href").startsWith("#")
-          	? "_blank"
-          	: "";
-					$this.attr({
-						target,
-						rel: "noopener noreferrer nofollow",
-					});
+				const href = $this.attr("href") || "";
+				if (!href || href.startsWith("#") || /^javascript:/i.test(href)) return;
+				let target = "";
+				if (ThemeConfig.link_behavior === "new") {
+					target = "_blank";
+				} else if (ThemeConfig.link_behavior === "smart") {
+					try {
+						const url = new URL(href, window.location.href);
+						if (/^https?:$/.test(url.protocol) && url.origin !== window.location.origin) target = "_blank";
+					} catch (_) {
+						return;
+					}
 				}
+				$this.attr("target", target);
+				if (target === "_blank") $this.attr("rel", "noopener noreferrer nofollow");
+				else $this.removeAttr("rel");
 			});
 		} else {
 			// 主题默认行为（只处理了部分页面的a标签）
@@ -868,16 +792,6 @@ const commonContext = {
 			`${ThemeConfig.BASE_RES_URL}/assets/effect/backdrop/${ThemeConfig.backdrop}.js`
 		);
 	},
-	/* 自定义favicon */
-	setFavicon() {
-		if (!ThemeConfig.favicon) return;
-		const favicon = new Favico();
-		const image = new Image();
-		image.onload = function () {
-			favicon.image(image);
-		};
-		image.src = ThemeConfig.favicon;
-	},
 	/* 首页离屏提示 */
 	offscreenTip() {
 		if (Joe.isMobile || !ThemeConfig.enable_offscreen_tip) return;
@@ -1088,7 +1002,6 @@ const commonContext = {
 		"foldCode",
 		"loadMouseEffect",
 		"loadBackdropEffect",
-		"setFavicon",
 		"initUV",
 		"showLoadTime",
 		"debug",
