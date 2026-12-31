@@ -12,7 +12,6 @@
   },
   "devDependencies": {
     "@halo-dev/theme-package-cli": "^1.0.0",
-    "@waline/client": "^2.15.8",
     "husky": "^9.1.7",
     "less": "^4.5.1",
     "lint-staged": "^15.5.2",
