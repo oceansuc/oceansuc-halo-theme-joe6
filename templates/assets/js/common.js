@@ -503,9 +503,11 @@ const commonContext = {
 	},
 	/* 初始化3D标签云和分类云的通用函数 */
 	init3dCloud(type) {
-		const isTagCloud = type === 'tag';
-		const cloudElementId = isTagCloud ? 'tags-3d' : 'categories-3d';
-		const listClass = isTagCloud ? '.tags-cloud-list' : '.categories-cloud-list';
+		const isTagCloud = type === "tag";
+		const cloudElementId = isTagCloud ? "tags-3d" : "categories-3d";
+		const listClass = isTagCloud ? ".tags-cloud-list" : ".categories-cloud-list";
+		const $list = $(listClass);
+		const $cloud = $(`#${cloudElementId}`);
 		const entries = [];
 		const colors = [
 			"#F8D800", "#0396FF", "#EA5455", "#7367F0",
@@ -520,51 +522,63 @@ const commonContext = {
 			"#e8583d", "#f68e5f",
 		];
 
-		const random = (min, max) => {
-			min = Math.ceil(min);
-			max = Math.floor(max);
-			return Math.floor(Math.random() * (max - min + 1)) + min;
+		const showFallback = (message) => {
+			if ($list.length) $list.show();
+			if ($cloud.length) {
+				$cloud.find(".empty").text(message || "标签云暂不可用，已切换为列表").show();
+			}
 		};
 
-		ThemeConfig[`${type}_cloud_type`] = document.getElementById(cloudElementId) ? '3d' : 'list';
-		ThemeConfig[`enable_${type}_cloud`] = document.querySelector('.joe_aside__item.tags-cloud') !== null;
+		if (!$cloud.length || !$list.length) return;
+		if (Joe.isMobile) {
+			showFallback();
+			return;
+		}
 
-		if (
-			Joe.isMobile ||
-			!ThemeConfig[`enable_${type}_cloud`] ||
-			ThemeConfig[`${type}_cloud_type`] !== "3d" ||
-			!$(listClass).length
-		) return;
+		$list.find("a").each((_index, item) => {
+			entries.push({
+				label: $(item).attr("data-label"),
+				url: $(item).attr("data-url"),
+				target: "_blank",
+				fontColor: colors[Math.floor(Math.random() * colors.length)],
+				fontSize: 16,
+			});
+		});
 
-		$.getScript(
-			`${ThemeConfig.BASE_RES_URL}/assets/lib/3dtag/3dtag.min.js`,
-			(_res) => {
-				$(listClass + ' a').each((i, item) => {
-					entries.push({
-						label: $(item).attr("data-label"),
-						url: $(item).attr("data-url"),
-						target: "_blank",
-						fontColor: colors[random(0, colors.length - 1)],
-						fontSize: 16,
+		if (!entries.length) {
+			showFallback("暂无标签");
+			return;
+		}
+
+		$.getScript(`${ThemeConfig.BASE_RES_URL}/assets/lib/3dtag/3dtag.min.js`)
+			.done(() => {
+				if (typeof $.fn.svg3DTagCloud !== "function") {
+					showFallback();
+					return;
+				}
+				try {
+					$cloud.svg3DTagCloud({
+						entries,
+						width: 250,
+						height: 250,
+						radius: "65%",
+						radiusMin: 75,
+						bgDraw: false,
+						fov: 800,
+						speed: 0.5,
+						fontWeight: 500,
 					});
-				});
-
-				$(`#${cloudElementId}`).svg3DTagCloud({
-					entries,
-					width: 250,
-					height: 250,
-					radius: "65%",
-					radiusMin: 75,
-					bgDraw: false,
-					fov: 800,
-					speed: 0.5,
-					fontWeight: 500,
-				});
-
-				$(listClass).remove();
-				$(`#${cloudElementId} .empty`).remove();
-			}
-		);
+					$list.remove();
+					$cloud.find(".empty").remove();
+				} catch (error) {
+					console.error(`[Joe6] ${type} 3D云初始化失败：`, error);
+					showFallback();
+				}
+			})
+			.fail((error) => {
+				console.error(`[Joe6] ${type} 3D云脚本加载失败：`, error);
+				showFallback();
+			});
 	},
 
 	/* 初始化3D标签云 */
