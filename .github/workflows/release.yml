@@ -52,7 +52,7 @@ jobs:
         run: |
           TAG="v${VERSION}"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; no duplicate release created."
+            gh release upload "$TAG" "$PACKAGE" --clobber
           else
             gh release create "$TAG" "$PACKAGE" \
               --title "Joe6 ${VERSION}" \
