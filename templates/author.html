@@ -10,7 +10,7 @@
         <th:block th:replace="~{modules/macro/navbar :: navbar}" />
         <!--          首页大图-->
         <th:block
-          th:if="${theme.config.beauty.enable_big_banner} and ${theme.config.tags.larger_tabs_image == true}"
+          th:if="${theme.config.beauty.enable_big_banner}"
         >
           <th:block th:replace="~{modules/macro/big_banner :: big_banner(${title})}" />
         </th:block>
