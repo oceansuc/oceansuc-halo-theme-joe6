@@ -107,9 +107,11 @@
     <!--搜索点击-->
     <script>
       const searchButton = document.getElementById('halo-search');
-      searchButton.addEventListener('click', function () {
-        SearchWidget.open();
-      });
+      if (searchButton && typeof SearchWidget !== 'undefined' && typeof SearchWidget.open === 'function') {
+        searchButton.addEventListener('click', function () {
+          SearchWidget.open();
+        });
+      }
     </script>
 
     <!--    大图配置-->
