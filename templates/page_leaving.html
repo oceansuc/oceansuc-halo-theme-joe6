@@ -52,20 +52,7 @@
                           >[[${#dates.format(singlePage.spec.publishTime,'yyyy-MM-dd')}]]</span
                         >
                         <span class="line">/</span>
-                        <th:block
-                          th:if="${theme.config.basic.comment_option == 'default'} or ${#strings.trim(theme.config.basic.waline.waline_serverURL) ==''}"
-                        >
-                          <span class="text">[[${singlePage.stats.comment}]] 评论</span>
-                        </th:block>
-                        <th:block
-                          th:if="${theme.config.basic.comment_option == 'waline'} and ${#strings.trim(theme.config.basic.waline.waline_serverURL) !=''}"
-                        >
-                          <span
-                            class="text waline-comment-count"
-                            th:data-path="@{${singlePage.status.permalink}}"
-                            >0</span
-                          >&nbsp;评论
-                        </th:block>
+                        <span class="text">[[${singlePage.stats.comment}]] 评论</span>
                         <span class="line">/</span>
                         <span class="text">[[${singlePage.stats.visit}]] 阅读</span>
                         <span class="line">/</span>
@@ -128,91 +115,6 @@
                             ></div>
                           </div>
                         </th:block>
-                        <th:block
-                          th:if="${theme.config.leaving.message_source != true} and ${result.spec.subjectRef.name} == ${message_name}"
-                        >
-                          <div class="user">
-                            <img
-                              class="avatar lazyload"
-                              th:src="${theme.config.blogger.lazyload_avatar}"
-                              alt="用户头像"
-                              th:data-src="${result.owner.avatar ?: (theme.config.blogger.default_avatar ?: '/themes/theme-Joe6/assets/img/transparent-placeholder.png')}"
-                              th:data-text-avatar="${result.spec.owner.displayName}"
-                              onload="Joe.loadedPlaceholderReplaceImg(this, 'AvatarImg')"
-                              onerror="Joe.errorImg(this, 'ErrAvatarImg')"
-                            />
-                            <div class="nickname" th:text="${result.spec.owner.displayName}"></div>
-                            <div
-                              class="date"
-                              th:text="${#dates.format(result.metadata.creationTimestamp, 'yyyy-MM-dd')}"
-                            ></div>
-                          </div>
-                          <div class="wrapper">
-                            <div
-                              class="content leaving-content"
-                              th:utext="${result.spec.content}"
-                            ></div>
-                          </div>
-                        </th:block>
-                      </li>
-                    </ul>
-                  </th:block>
-                  <th:block
-                    th:if="${theme.config.basic.comment_option == 'waline'} and ${#strings.trim(theme.config.basic.waline.waline_serverURL) !=''}"
-                  >
-                    <ul class="joe_leaving-list" id="waline-leaving"></ul>
-                    <style>
-                      .joe_leaving-list img {
-                        display: inline-block;
-                        height: 24px;
-                        max-width: 100%;
-                      }
-                    </style>
-                    <script type="module" th:inline="javascript">
-                      import { RecentComments } from /*[[${theme.config.basic.waline.waline_js_leaving}]]*/ '';
-                      const serverURL = /*[[${theme.config.basic.waline.waline_serverURL}]]*/ '';
-                      const path = window.location.pathname;
-
-                      const url = serverURL + '/api/comment?path=' + path + '&pageSize=100';
-
-                      fetch(url).then(async (response) => {
-                        const data = await response.json();
-                        console.log(data.data.data);
-                        const comments = data.data.data;
-                        document.getElementById('waline-leaving').innerHTML = comments
-                          .map((comment) => {
-                            const timestamp = new Date(comment.time);
-
-                            // 获取年、月、日、时、分、秒
-                            const year = timestamp.getFullYear();
-                            const month = timestamp.getMonth() + 1; // 月份是从0开始的，所以要加1
-                            const day = timestamp.getDate();
-                            const hours = timestamp.getHours();
-                            const minutes = timestamp.getMinutes();
-                            const seconds = timestamp.getSeconds();
-
-                            // 构建日期时间字符串
-                            const commentTime = `${year}-${month < 10 ? '0' : ''}${month}-${day < 10 ? '0' : ''}${day}`;
-                            return `<li class="item">
-              <div class="user">
-                <img class="avatar lazyload" src="${ThemeConfig.lazyload_avatar}" alt="用户头像"
-                     data-src="${comment.avatar || '/themes/theme-Joe6/assets/img/transparent-placeholder.png'}" data-text-avatar="${comment.nick}" onload="Joe.loadedPlaceholderReplaceImg(this, 'AvatarImg')" onerror="Joe.errorImg(this, 'ErrAvatarImg')" />
-                <div class="nickname" >${comment.nick}</div>
-                <div class="date" >${commentTime}</div>
-              </div>
-              <div class="wrapper">
-                <div class="content leaving-content" >${comment.comment}</div>
-              </div>
-            </li>`;
-                          })
-                          .join('');
-                        const leaving = document.createElement('script');
-                        leaving.src = /*[[@{/assets/js/min/leaving.min.js}]]*/ '';
-                        leaving.type = 'module';
-                        document.body.appendChild(leaving);
-                      });
-                    </script>
-                  </th:block>
 
                   <div class="joe_leaving-none tpl">暂无留言，期待第一个脚印。</div>
                 </div>
