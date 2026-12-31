@@ -1,213 +1,153 @@
+<h1 align="center">Halo Theme Joe6</h1>
 
-<h1 align="center"> Halo Theme Joe6  </h1>
-
-<p class="badge-row" align="center">
+<p align="center">
   <a href="https://halo.run" target="_blank">
-    <img src="https://img.shields.io/badge/dynamic/yaml?label=Halo&query=%24.spec.require&url=https://raw.githubusercontent.com/oceansuc/oceansuc-halo-theme-joe6/main/theme.yaml&color=113,195,71" alt="Halo"/>
+    <img src="https://img.shields.io/badge/Halo-%3E%3D2.22.2-71a9e8" alt="Halo 2.22.2 or later"/>
   </a>
   <a href="https://github.com/oceansuc/oceansuc-halo-theme-joe6/releases" target="_blank">
-    <img src="https://img.shields.io/github/v/release/oceansuc/oceansuc-halo-theme-joe6" alt="Release"/>
+    <img src="https://img.shields.io/github/v/release/oceansuc/oceansuc-halo-theme-joe6" alt="Latest release"/>
   </a>
-  <a href="https://halo.run" target="_blank">
-    <img src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-orange" alt="License"/>
+  <a href="./LICENSE">
+    <img src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-orange" alt="CC BY-NC-SA 4.0"/>
   </a>
 </p>
 
----
-<p align="center">
-<img width="100%" src="https://wmimg.com/i/70/2023/08/64d3c41d5bde2.webp">
-</p>
+**Joe6** 是基于 [halo-theme-joe3.0](https://github.com/jiewenhuang/halo-theme-joe3.0) 继续维护和改进的 Halo 博客主题。项目以保留 Joe3 原有视觉风格、页面结构和使用习惯为前提，主要进行兼容性维护、缺陷修复、资源整理及细节优化，不以重新设计主题为目标。
 
-上游主题预览：[Jiewen's Blog](https://www.jiewen.run/?preview-theme=theme-Joe3)
+Joe6 使用独立的主题标识、设置标识和 ConfigMap 标识，可以与原版 Joe3 并行安装。两个主题的配置相互独立；安装 Joe6 后需要在 Halo 后台选择 Joe6，并按需重新配置主题选项。
 
-文档：部分配置请参考 [Joe3不完全使用指导指南](https://www.jiewen.run/archives/joe3use)
-> Joe6 是基于 [Joe3.0](https://github.com/jiewenhuang/halo-theme-joe3.0) 源码进行维护升级的 Halo 博客主题，保留原有主要布局、样式和功能，并修复部分稳定性问题、资源路径和设置项。  
-> Joe3.0 由 [halo-theme-joe2.0](https://github.com/qinhua/halo-theme-joe2.0) 适配而来，感谢上游项目及原作者的贡献。
-> Joe6 使用独立的主题、设置和 ConfigMap 标识，可与原版 Joe3 并行安装，不会复用 Joe3 的主题配置。
+## 功能概览
 
-## 安裝
+- 卡片式布局与响应式页面
+- 浅色、深色及自动主题模式
+- 首页文章列表、轮播图、精品分类及加载方式设置
+- 文章目录、代码高亮、复制、折叠和行号等代码块功能
+- 文章元信息、相关文章、点赞、分享、打赏和评论展示
+- 侧边栏组件、博主信息、标签云及文章推荐
+- 友链、朋友圈、日志、相册和留言等页面模板
+- 全局链接跳转策略：保留原有行为，并提供智能模式
+- 图片懒加载、加载失败兜底和主题资源路径优化
+- 页脚信息、备案信息及外观细节自定义
 
-### 下载安装
-下载[Joe6 Releases](https://github.com/oceansuc/oceansuc-halo-theme-joe6/releases)或者直接[下载 Joe6 源码](https://github.com/oceansuc/oceansuc-halo-theme-joe6)，通过 Halo Console 后台主题安装处上传即可。
+实际可用选项以当前版本的 Halo 主题设置页面为准。
 
-## 使用说明
-> 1、首次使用请先把主题所有配置保存一遍  
-> 2、部分功能使用插件进行实现  
-> 3、请配合Halo2.8.0及以上版本使用  
-> 4、菜单栏的图标请使用[iconfont](https://www.iconfont.cn/)的图标，需要填入Font Family 和图标代码例如：`jiewen joe-icon-tupian`  
-> 5、使用自定义标签样式请以插入HTML文本形式使用，标签请参考[Joe3部分样式](https://www.jiewen.run/archives/joe3style)或者直接使用插件标签
+## 安装与升级
 
-- [x] 卡片化设计
-- [x] 响应式主题
-- [x] 深色模式
-- [X] 文章目录
-- [X] 代码高亮/语言/复制）
-- [x] [文章搜索](https://github.com/halo-sigs/plugin-search-widget)
-- [x] 显示字数统计
-- [x] 显示相关文章
-- [X] [评论系统](https://github.com/halo-sigs/plugin-comment-widget)
-- [x] [友情链接](https://github.com/halo-sigs/plugin-links)  
-- [x] [瞬时](https://github.com/halo-sigs/plugin-moments)  
-- [x] [图库](https://github.com/halo-sigs/plugin-photos)  
-- [x] 其他功能
+### 从 Release 安装
 
-## 主题配置
+1. 前往 [Joe6 Releases](https://github.com/oceansuc/oceansuc-halo-theme-joe6/releases) 下载最新主题安装包。
+2. 登录 Halo Console，进入主题管理页面。
+3. 上传主题安装包并完成安装。
+4. 启用 **Theme Joe6**，进入主题设置，根据需要重新保存和调整配置。
 
-### 基本设置
+### 从源码安装
 
-#### Waline设置
+也可以在仓库首页选择 **Code → Download ZIP** 下载源码压缩包，再通过 Halo Console 上传安装。
 
-##### Waline基础配置
+### 从 Joe3 切换到 Joe6
 
-该配置项可以对Waline进行自定义基础配置，内容为json格式，如果配置未生效，请先检查填入的内容是否为json格式，可以前往[JSON校验网站](https://www.json.cn/)进行格式校验。为了方便用户填写，这里提供如下样例，具体所代表的含义以及更多配置项请参考[Waline官网](https://waline.js.org/)。
+Joe6 使用独立配置标识，不会直接继承 Joe3 的主题设置，也不会覆盖已安装的 Joe3。切换时建议：
+
+1. 保留原版 Joe3，不要先卸载或删除。
+2. 安装并启用 Joe6。
+3. 在 Joe6 的主题设置中重新配置外观、导航、侧边栏、文章页和页脚等选项。
+4. 检查自定义页面模板、菜单和插件功能是否正常后，再决定是否停用 Joe3。
+
+## 运行要求
+
+- Halo：**2.22.2 或更高版本**。
+- 部分功能依赖 Halo 官方插件。请根据实际使用的页面和功能安装、启用对应插件。
+- 评论系统可使用 Halo 默认评论组件或配置 Waline；Waline 需要自行部署服务端并填写服务地址。
+- 友链、朋友圈、相册、瞬间等内容由对应 Halo 插件提供数据支持，主题负责页面展示。
+
+常用插件：
+
+- [评论组件](https://github.com/halo-sigs/plugin-comment-widget)
+- [搜索组件](https://github.com/halo-sigs/plugin-search-widget)
+- [友情链接](https://github.com/halo-sigs/plugin-links)
+- [瞬间](https://github.com/halo-sigs/plugin-moments)
+- [图库](https://github.com/halo-sigs/plugin-photos)
+
+插件版本及兼容性请以各插件项目说明为准。
+
+## 配置说明
+
+主题设置按功能分组，主要包括基本设置、首页、主题外观、轮播图、美化、导航、博主信息、代码块、社交、侧边栏、文章页、标签页、分类页、归档页、日志页、相册页、友链、朋友圈、留言页、广告和页脚等。
+
+### Waline 评论
+
+选择 Waline 评论系统后，需要填写 Waline 服务端地址，并按需配置 CSS、JS 地址及基础 JSON 配置。图片上传可使用默认方式，或按需配置兰空图床 API 地址和 Token。
+
+基础配置示例：
 
 ```json
 {
-  "search":false,
-  "reaction":true,
-  "login":"force",
+  "search": false,
+  "reaction": true,
+  "login": "force",
   "locale": {
-     "placeholder":"欢迎评论啦啦啦"
+    "placeholder": "欢迎评论"
   },
-   "emoji": [
-      "//unpkg.com/@waline/emojis@1.2.0/weibo",
-      "//unpkg.com/@waline/emojis@1.2.0/bmoji"
-    ]  
+  "emoji": [
+    "//unpkg.com/@waline/emojis@1.2.0/weibo",
+    "//unpkg.com/@waline/emojis@1.2.0/bmoji"
+  ]
 }
 ```
 
-##### Waline图片上传配置
+更多配置项请参考 [Waline 官方文档](https://waline.js.org/)。
 
-该配置项可以配置Waline的图片上传方式
+### 菜单图标
 
-+ 默认
+菜单图标支持使用 [Iconfont](https://www.iconfont.cn/) 图标。按主题设置项要求填写 Font Family 和图标类名，例如：
 
-默认的图片上传方式上传的图片最大只能128Kb
+```text
+jiewen joe-icon-tupian
+```
 
-+ 兰空图床
+### 自定义标签
 
-该配置项可以配置Waline的图片上传至兰空图床，需要自建兰空图床服务
+文章内容中的自定义标签样式可参考 [Joe3 样式说明](https://www.jiewen.run/archives/joe3style)。原有 Joe3 内容样式在 Joe6 中尽量保持兼容；具体效果以当前主题版本为准。
 
-##### 兰空图床上传设置
+### 代码注入
 
-+ 兰空图床服务端地址
+自定义 CSS、JavaScript 等站点级代码建议使用 Halo 自带的代码注入功能管理，不再依赖主题内已移除的旧注入设置。
 
-兰空图床服务端地址，如 https://img.example.com/api/v1/upload 不要加结尾反斜杠
+## 构建
 
-+ 兰空图床Token
-
-兰空图床Token，如 `2|1bJbwlqBfnggmOMEZqXT5XusaIwqiZjCDs7r1Ob5`，通过配置Token可以进行图片上传的权限控制，如果为空则以游客身份上传（需要在兰空图床开放游客上传的权限）
-
-如何获取Token?
-
-通过兰空图床api获取，请求示例如下：
+需要安装 Node.js 和 pnpm。在仓库根目录执行：
 
 ```bash
-curl -X POST https://img.example.com/api/v1/tokens \
--H "Content-Type: application/json" \
--d '{
-  "email": "email@qq.com",
-  "password": "password***"
-}'
+pnpm install
+pnpm build
 ```
 
-如果出现如下报错，请在末尾加入参数`-k`来忽略证书验证
+构建脚本会先编译主题静态资源，再调用 Halo Theme Package CLI 生成主题安装包。
 
-```bash
-curl: (60) schannel: SEC_E_UNTRUSTED_ROOT (0x80090325) - More details here: https://curl.se/docs/sslcerts.html
+## 维护与反馈
 
-curl failed to verify the legitimacy of the server and therefore could not
-establish a secure connection to it.
-```
+Joe6 以稳定维护和修复问题为主。遇到问题或有改进建议，请在 [GitHub Issues](https://github.com/oceansuc/oceansuc-halo-theme-joe6/issues) 提交，并尽量附上：
 
-返回结果示例：
+- Halo 版本和 Joe6 主题版本
+- 问题发生的页面及复现步骤
+- 浏览器控制台报错或相关截图（如有）
 
-```json
-{"status":true,"message":"success","data":{"token":"2|1bJbwlqBfnggmOMEZqXT5XusaIwqiZjCDs7r1Ob5"}}
-```
+代码改进可通过 Pull Request 提交到 `main` 分支。
 
-### 博主信息
+## 上游来源与致谢
 
-#### 展示天气信息
+Joe6 基于 [jiewenhuang/halo-theme-joe3.0](https://github.com/jiewenhuang/halo-theme-joe3.0) 维护升级。Joe3.0 由 [qinhua/halo-theme-joe2.0](https://github.com/qinhua/halo-theme-joe2.0) 适配而来。感谢上述项目作者及所有贡献者。
 
->注意：天气的文字颜色为白色，考虑到用户使用的背景不同，如果不合适，请自行通过代码注入修改字体颜色以适配自己的博客
-
-改配置项配置博主信息是否展示天气信息
-
-#### 天气插件token
-
-由于和风天气插件已经停止服务，所以将其替换为心知天气插件
-
-1. 注册账号
-
-前往[心知天气官网](https://www.seniverse.com/)注册账号并登录控制台
-
-2. 添加产品
-
-具体操作如下图所示：
-
-![添加产品](docs/joe3_20240915184016.webp)
-
-3. 配置插件并获取token
-
-前往该[网站](https://www.seniverse.com/widgetv3)配置插件，目前该网站在控制台中不可见，不知道是不是也要停止服务了😅
-
-首先配置插件：
-
-![配置插件](docs/joe3_20240915185024.webp)
-
-其次点击生成代码获取token：
-
-![获取token](docs/joe3_20240915185129.webp)
-
-## 预览
-
-WIP
-## TODO
-- [ ] 优化图库
-- [ ] ......
-
-
-### 🏭 贡献
-
-> 如果你想帮助完善 `Joe3.0` 主题，请：
-
-- 点 `star`
-- 提 `issue`
-- 修 `bugs`
-- 推 `pr`
-
-<br>  
-
-### 奉献提示
-~~此仓库分为main和dev分支，如何您想奉献代码，请fork dev分支，开发完成后提交pr到dev分支，dev分支会定期合并到main分支，main分支为稳定版本且dev分支才是最新代码，不接受pr。~~  
-现在只维护main分支，dev分支不再维护，如有需要请直接提交pr到main分支。
-
-
-### 🙆‍♂️ 感谢
-
-在此感谢以下项目提供的支持：
+同时感谢以下项目和社区提供的支持：
 
 - [Halo](https://halo.run)
-- [theme-starter](https://github.com/halo-dev/theme-starter)
+- [Halo Theme Starter](https://github.com/halo-dev/theme-starter)
 - [Typecho Themes Joe](https://github.com/HaoOuBa/Joe)
-- [Halo-theme-Joe2.0](https://github.com/qinhua/halo-theme-joe2.0)
-- [Halo-theme-hao](https://github.com/liuzhihang/halo-theme-hao)
-- [Halo-theme-sakura](https://github.com/LIlGG/halo-theme-sakura/tree/next)
-- [plugin-links](https://github.com/halo-sigs/plugin-links)
-- [plugin-comment-widget](https://github.com/halo-sigs/plugin-comment-widget)
-- [plugin-search-widget](https://github.com/halo-sigs/plugin-search-widget)
-- [plugin-moments](https://github.com/halo-sigs/plugin-moments)
-- [plugin-photos](https://github.com/halo-sigs/plugin-photos)
-- ......
+- [Halo Theme Joe2.0](https://github.com/qinhua/halo-theme-joe2.0)
+- [Halo Theme Hao](https://github.com/liuzhihang/halo-theme-hao)
+- [Halo Theme Sakura](https://github.com/LIlGG/halo-theme-sakura)
+- Halo 官方插件生态及所有相关贡献者
 
-<br>
+## 许可证
 
-### 交流群
-QQ群号（929708466）欢迎大家前来交流分享  
-
-![QQ群](https://www.jiewen.run/upload/IMG_3508(20240717-140309).JPG)  
-
-### TinyTale小程序  
-[TinyTale Halo微信小程序正式版发布](https://www.jiewen.run/archives/TinyTale-formal-edition)
-![TinyTale](https://www.jiewen.run/upload/111.png)
+本项目仓库中的许可文件为 [CC BY-NC-SA 4.0](./LICENSE)。使用、修改和再发布时，请遵守许可证条款，并保留适用的来源与署名信息。
