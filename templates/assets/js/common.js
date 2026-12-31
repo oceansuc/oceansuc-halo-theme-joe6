@@ -1047,9 +1047,11 @@ const commonContext = {
 		// window.lazySizesConfig.loadMode = 1;
 		// window.lazySizesConfig.loadHidden = false;
 		// lazySizes.init();
-		Object.keys(commonContext).forEach(
-			(c) => !omits.includes(c) && commonContext[c]()
-		);
+		Object.keys(commonContext).forEach((c) => {
+			if (omits.includes(c)) return;
+			const initializer = commonContext[c];
+			if (typeof initializer === "function") initializer();
+		});
 	});
 
 	window.addEventListener("load", function () {
