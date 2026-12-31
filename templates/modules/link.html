@@ -140,10 +140,6 @@
     </th:block>
     <th:block th:if="${htmlType == 'photos'}">
       <link
-        rel="stylesheet"
-        th:href="${source_link+'/assets/lib/justifiedGallery/justifiedGallery.min.css'}"
-      />
-      <link
         rel="preload stylesheet"
         as="style"
         th:href="${source_link+'/assets/css/min/photos.min.css?v='+theme.spec.version}"
