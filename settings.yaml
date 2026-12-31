@@ -3114,8 +3114,8 @@ spec:
           name: enable_powerby
           id: enable_powerby
           key: enable_powerby
-          label: 展示 PowerBy
-          help: '为了尊重作者的权益，建议展示'
+          label: 展示 Joe6 主题信息
+          help: '在页脚展示 Halo 与 Joe6 主题名称及项目链接。'
           value: true
         - $formkit: select
           if: '$get(enable_footer).value == true'
