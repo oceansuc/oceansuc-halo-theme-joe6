@@ -1,4 +1,8 @@
-<p align="center">\n  <img src="./templates/assets/img/Joe6.svg" alt="Halo Theme Joe6" width="100%"/>\n</p>\n\n<h1 align="center">Halo Theme Joe6</h1>
+<p align="center">
+  <img src="./templates/assets/img/Joe6.svg" alt="Halo Theme Joe6" width="100%"/>
+</p>
+
+<h1 align="center">Halo Theme Joe6</h1>
 
 <p align="center">
   <a href="https://halo.run" target="_blank">
