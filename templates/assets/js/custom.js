@@ -270,7 +270,6 @@ document.addEventListener("DOMContentLoaded", () => {
 					displayName: this.getAttribute("display-name"),
 					commentName: this.getAttribute("comment-name"),
 					commentKind: this.getAttribute("comment-kind"),
-					commentPlugin: this.getAttribute("comment-plugin"), // 'CommentWidgetPlugin' | 'WalinePlugin'
 				}
 				console.log('JoeReadLimited options:', this.options)
 
@@ -279,13 +278,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				this.checking = false; // 是否正在检查评论
 		
 				if (this.options.username !== 'anonymousUser') { // 非匿名用户才检查评论
-					if (this.options.commentPlugin === 'CommentWidgetPlugin') { // halo-comment-widget 插件，即 halo 默认评论插件
-						this.commentWidgetPluginCheckComment();
-					} else if (this.options.commentPlugin === 'WalinePlugin') { // waline 插件
-						this.walineCheckComment();
-					} else {
-						console.warn('JoeReadLimited 评论插件未实现或不可用，不检查评论！');
-					}
+					this.commentWidgetPluginCheckComment();
 				}
 			}
 
@@ -326,18 +319,6 @@ document.addEventListener("DOMContentLoaded", () => {
 				}
 			}
 
-			walineCheckComment() {
-				console.log('call walineCheckComment');
-
-				// TODO qiushaocloud: 我目前没有 waline 服务器，无法测试 waline 插件的评论检查功能，希望有能力的伙伴可以帮忙实现一下。我这里提供的是一种定时的思路，也可以参考下 commentWidgetPluginCheckComment 的两种实现方式。
-				
-				// 方式一：定时检查评论方式
-				this.runIntervalTask();
-				this.checkTimer = setInterval(() => {
-					this.runIntervalTask();
-				}, 3000);
-
-			}
 
 			runIntervalTask() {
 				if (this.options.username === 'anonymousUser') {
@@ -402,8 +383,7 @@ document.addEventListener("DOMContentLoaded", () => {
 					return onCallback(null);
 				}
 
-				if (this.options.commentPlugin === 'CommentWidgetPlugin') { // halo-comment-widget 插件，即 halo 默认评论插件
-					const reqUrl = `/apis/api.halo.run/v1alpha1/comments?group=content.halo.run&kind=${this.options.commentKind}&name=${this.options.commentName}&page=${page}&size=20&version=v1alpha1`;
+				const reqUrl = `/apis/api.halo.run/v1alpha1/comments?group=content.halo.run&kind=${this.options.commentKind}&name=${this.options.commentName}&page=${page}&size=20&version=v1alpha1`;
 					// console.log('findFirstMyComment CommentWidgetPlugin ajax get reqUrl:', reqUrl, ' ,page:', page, ' ,displayName:', displayName, ' ,username:', username)
 					$.ajax({
 						url: reqUrl,
@@ -452,18 +432,6 @@ document.addEventListener("DOMContentLoaded", () => {
 						return onCallback(false);
 					});
 
-					return;
-				}
-
-				// waline 插件
-				if (this.options.commentPlugin === 'WalinePlugin') { // TODO qiushaocloud: waline 插件评论查找功能未实现，因为没有 waline 服务器，希望有这个能力的伙伴可以帮忙实现
-					console.warn('findFirstMyComment WalinePlugin 暂不支持查找评论！, page:', page, ' ,displayName:', displayName, ' ,username:', username);
-					onCallback(null);
-					return;
-				}
-
-				console.warn('findFirstMyComment 未知评论插件，暂不支持查找评论！, page:', page, ' ,displayName:', displayName, ' ,username:', username, ' ,commentPlugin:', this.options.commentPlugin);
-				return onCallback(null);
 			}
 
 			render() {
@@ -485,7 +453,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				if (!$comment || !$header) return;
 				this.$button.addEventListener("click", (e) => {
 					e.stopPropagation();
-					if (!Boolean(document.querySelector('[id*="comment-"]')) &&!Boolean(document.querySelector("#waline"))) {
+					if (!Boolean(document.querySelector('[id*="comment-"]'))) {
 						Qmsg.warning("评论功能不可用！");
 						return;
 					}

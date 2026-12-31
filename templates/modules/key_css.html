@@ -27,10 +27,6 @@
 
       }
       html body {
-          --waline-avatar-size: 2.25rem;
-          --waline-m-avatar-size: calc(var(--waline-avatar-size) * 9 / 13);
-          --waline-theme-color:[[${theme.config.basic.mode_color_light}]];
-          --waline-active-color: [[${theme.config.basic.mode_color_light}]];
 
           --theme: [[${theme.config.basic.mode_color_light}]];
           --wave-color: [[${theme.config.beauty.light_color}?:'#fff']];
@@ -47,9 +43,6 @@
 
       }
       html[data-mode='dark'] body {
-
-          --waline-theme-color:[[${theme.config.basic.mode_color_dark}?:'#6D6969']];
-          --waline-active-color: [[${theme.config.basic.mode_color_dark}?:'#6D6969']];
           --theme: [[${theme.config.basic.mode_color_dark}?:'#6D6969']];
           --wave-color: [[${theme.config.beauty.dark_color}?:'#fff']];
           --scroll-bar: [[${theme.config.theme.scrollbar_color ?: '#666'}]];

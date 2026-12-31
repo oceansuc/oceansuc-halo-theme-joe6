@@ -46,7 +46,16 @@ jobs:
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "PACKAGE=$PACKAGE" >> "$GITHUB_ENV"
 
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: joe6-build-${{ github.sha }}
+          path: ${{ env.PACKAGE }}
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Publish GitHub Release
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
