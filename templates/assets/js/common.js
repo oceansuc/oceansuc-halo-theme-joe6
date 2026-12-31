@@ -550,30 +550,45 @@ const commonContext = {
 			return;
 		}
 
-		$.getScript(`${ThemeConfig.BASE_RES_URL}/assets/lib/3dtag/3dtag.min.js`)
+		// 已加载插件时直接初始化；否则最多等待 10 秒，避免网络请求悬挂导致永久显示“加载中”
+		const initCloud = () => {
+			if (typeof $.fn.svg3DTagCloud !== "function") {
+				showFallback();
+				return;
+			}
+			try {
+				$cloud.svg3DTagCloud({
+					entries,
+					width: 250,
+					height: 250,
+					radius: "65%",
+					radiusMin: 75,
+					bgDraw: false,
+					fov: 800,
+					speed: 0.5,
+					fontWeight: 500,
+				});
+				$list.remove();
+				$cloud.find(".empty").remove();
+			} catch (error) {
+				console.error(`[Joe6] ${type} 3D云初始化失败：`, error);
+				showFallback();
+			}
+		};
+
+		if (typeof $.fn.svg3DTagCloud === "function") {
+			initCloud();
+			return;
+		}
+
+		$.ajax({
+			url: `${ThemeConfig.BASE_RES_URL}/assets/lib/3dtag/3dtag.min.js`,
+			dataType: "script",
+			cache: true,
+			timeout: 10000,
+		})
 			.done(() => {
-				if (typeof $.fn.svg3DTagCloud !== "function") {
-					showFallback();
-					return;
-				}
-				try {
-					$cloud.svg3DTagCloud({
-						entries,
-						width: 250,
-						height: 250,
-						radius: "65%",
-						radiusMin: 75,
-						bgDraw: false,
-						fov: 800,
-						speed: 0.5,
-						fontWeight: 500,
-					});
-					$list.remove();
-					$cloud.find(".empty").remove();
-				} catch (error) {
-					console.error(`[Joe6] ${type} 3D云初始化失败：`, error);
-					showFallback();
-				}
+				initCloud();
 			})
 			.fail((error) => {
 				console.error(`[Joe6] ${type} 3D云脚本加载失败：`, error);
@@ -1042,6 +1057,8 @@ const commonContext = {
 !(function () {
 	const omits = [
 		"loadingBar",
+		"init3dTag",
+		"init3dCategory",
 		"foldCode",
 		"loadMouseEffect",
 		"loadBackdropEffect",
@@ -1092,5 +1109,19 @@ const commonContext = {
 		}
 	});
 })();
+
+// 3D 标签云/分类云独立调度：兼容 common.js 在 DOMContentLoaded 之后才加载的情况
+let joe3dCloudsInitialized = false;
+const initJoe3dClouds = () => {
+	if (joe3dCloudsInitialized) return;
+	joe3dCloudsInitialized = true;
+	commonContext.init3dTag();
+	commonContext.init3dCategory();
+};
+if (document.readyState === "loading") {
+	document.addEventListener("DOMContentLoaded", initJoe3dClouds, { once: true });
+} else {
+	initJoe3dClouds();
+}
 
 window.commonContext = commonContext;
