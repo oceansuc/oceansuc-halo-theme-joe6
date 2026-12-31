@@ -10,7 +10,7 @@
         rel="noopener noreferrer nofollow"
       >
         <th:block
-          th:with="postCover = ${#lists.isEmpty(theme.config.home.post_thumbnail)? theme.config.basic.random_img_api_url+'?pageid='+post.metadata.name : theme.config.home.post_thumbnail}"
+          th:with="postCover = ${not #strings.isEmpty(theme.config.home.post_thumbnail) ? theme.config.home.post_thumbnail : (theme.config.basic.enable_random_img_api == true and not #strings.isEmpty(theme.config.basic.random_img_api_url) ? theme.config.basic.random_img_api_url+'?pageid='+post.metadata.name : '')}"
         >
           <img
             width="100%"
@@ -51,7 +51,7 @@
         rel="noopener noreferrer nofollow"
       >
         <th:block
-          th:with="postCover = ${#lists.isEmpty(theme.config.home.post_thumbnail)? theme.config.basic.random_img_api_url+'?pageid='+banner_title : theme.config.home.post_thumbnail}"
+          th:with="postCover = ${not #strings.isEmpty(theme.config.home.post_thumbnail) ? theme.config.home.post_thumbnail : (theme.config.basic.enable_random_img_api == true and not #strings.isEmpty(theme.config.basic.random_img_api_url) ? theme.config.basic.random_img_api_url+'?pageid='+banner_title : '')}"
         >
           <img
             width="100%"
@@ -99,7 +99,7 @@
           rel="noopener noreferrer nofollow"
         >
           <th:block
-            th:with="postCover = ${#lists.isEmpty(theme.config.home.post_thumbnail)? theme.config.basic.random_img_api_url+'?pageid='+post.metadata.name : theme.config.home.post_thumbnail}"
+            th:with="postCover = ${not #strings.isEmpty(theme.config.home.post_thumbnail) ? theme.config.home.post_thumbnail : (theme.config.basic.enable_random_img_api == true and not #strings.isEmpty(theme.config.basic.random_img_api_url) ? theme.config.basic.random_img_api_url+'?pageid='+post.metadata.name : '')}"
           >
             <img
               width="100%"
