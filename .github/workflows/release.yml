@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - feature/remove-waline
   workflow_dispatch:
 
 permissions:
