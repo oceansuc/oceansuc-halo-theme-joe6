@@ -205,12 +205,12 @@ const commonContext = {
 					span.on("click", function (event) {
 						e.preventDefault();
 						e.stopPropagation();
-						copyCode().catch(() => Qmsg.error("复制失败，请检查浏览器剪贴板权限"));
+						copyCode().catch(() => Qmsg.info("复制失败，请检查浏览器剪贴板权限"));
 					});
 					span.on("keydown", function (event) {
 						if (event.key === "Enter" || event.key === " ") {
 							event.preventDefault();
-							copyCode().catch(() => Qmsg.error("复制失败，请检查浏览器剪贴板权限"));
+							copyCode().catch(() => Qmsg.info("复制失败，请检查浏览器剪贴板权限"));
 						}
 					});
 					$item.addClass("c_copy").append(span);
