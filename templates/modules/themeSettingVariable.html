@@ -8,11 +8,12 @@
         enable_footer: /*[[${theme.config.footer.enable_footer}]]*/ true,
         footer_position: /*[[${theme.config.footer.footer_position}]]*/ 'none',
         check_baidu_collect: /*[[${theme.config.other.check_baidu_collect}]]*/ false,
+        baidu_token: /*[[${theme.config.other.baidu_token}]]*/ '',
         enable_back2top: /*[[${theme.config.theme.enable_back2top}]]*/ true,
         enable_back2top_smooth: /*[[${theme.config.theme.enable_back2top_smooth}]]*/ true,
         enable_weather: /*[[${theme.config.blogger.enable_weather}]]*/ false,
         weather_token: /*[[${theme.config.blogger.weather_token}]]*/ '',
-        link_behavior: /*[[${theme.config.theme.link_behavior}]]*/ 'smart',
+        link_behavior: /*[[${theme.config.theme.link_behavior}]]*/ 'default',
         enable_tag_cloud: true,
         tag_cloud_type: document.getElementById('tags-3d') ? '3d' : 'list',
         enable_fixed_header: /*[[${theme.config.navbar.enable_fixed_header}]]*/ true,
@@ -39,6 +40,7 @@
         enable_index_list_ajax: /*[[${theme.config.home.enable_index_list_ajax}]]*/ false,
         post_index_page_size: /*[[${theme.config.home.enable_index_list_ajax}]]*/ false,
         backdrop: /*[[${theme.config.theme.backdrop}]]*/ 'off',
+        favicon: /*[[${theme.config.custom.favicon}]]*/ '',
         enable_index_list_effect: /*[[${theme.config.home.enable_index_list_effect}]]*/ true,
         index_list_effect_class: /*[[${theme.config.home.index_list_effect_class}]]*/ 'fadeInUp',
         show_loaded_time: /*[[${theme.config.custom.show_loaded_time}]]*/ false,
@@ -82,8 +84,8 @@
         blog_url: /*[[${#strings.substring(site.url, #strings.length(site.url) - 1)== '/'}? ${#strings.substring(site.url,0,#strings.length(site.url) - 1)}:${site.url}]]*/ '',
         blog_title: /*[[${site.title}]]*/ '',
         // prettier-ignore
-        BASE_RES_URL: /*[[${(#strings.trim(theme.config.basic.source_link) !='' && theme.config.basic.enable_source_link)? theme.config.basic.source_link : '/themes/theme-Joe6'}]]*/ '',
-        
+        BASE_RES_URL: /*[[${(#strings.trim(theme.config.basic.source_link) !='' && theme.config.basic.enable_source_link)? theme.config.basic.source_link : '/themes/theme-Joe3'}]]*/ '',
+        BASE_URL: 'https://bbchin.com',
       };
       //转数字
       ThemeConfig.banner_speed = parseInt(ThemeConfig.banner_speed);

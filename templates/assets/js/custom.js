@@ -310,7 +310,7 @@ document.addEventListener("DOMContentLoaded", () => {
 						if (pro && typeof pro === 'object' && typeof pro.then === 'function') {
 							return pro.then((res) => {
 								if (
-									url === '/apis/api.halo.run/v1alpha1/comments' && options?.method === 'POST'
+									url === '/apis/api.halo.run/v1alpha1/comments' && options.method === 'POST'
 									&& res.ok && this.options.username !== 'anonymousUser' && !this.isUserCommented
 								) { // 提交评论，则说明用户已经评论了，注意：这里不能使用 res.json，否则会报错
 									console.log('JoeReadLimited commentWidgetPlugin 拦截到用户评论，不再检查评论！');
@@ -837,7 +837,7 @@ document.addEventListener("DOMContentLoaded", () => {
 					src: this.getAttribute("src") || "",
 					player:
             this.getAttribute("player") ||
-            `${ThemeConfig.BASE_RES_URL}/assets/lib/dplayer/web/${ThemeConfig.BASE_RES_URL==='/themes/theme-Joe6'?'dplayer':'dplayer-source'}.html?url=`,
+            `${ThemeConfig.BASE_RES_URL}/assets/lib/dplayer/web/${ThemeConfig.BASE_RES_URL==='/themes/theme-Joe3'?'dplayer':'dplayer-source'}.html?url=`,
 					width: this.getAttribute("width") || "100%",
 					height: this.getAttribute("height") || "500px",
 				};

@@ -27,7 +27,7 @@ spec:
       offValue: 'false'
     - $formkit: 'switch'
       name: 'enable_collect_check'
-      label: '是否显示百度手动提交入口'
+      label: '是否启用百度收录检查'
       value: 'true'
       onValue: 'true'
       offValue: 'false'
