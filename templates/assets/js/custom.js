@@ -453,7 +453,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				if (!$comment || !$header) return;
 				this.$button.addEventListener("click", (e) => {
 					e.stopPropagation();
-					if (!Boolean(document.querySelector('[id*="comment-"]'))) {
+					if (!document.querySelector("halo-comment")) {
 						Qmsg.warning("评论功能不可用！");
 						return;
 					}
