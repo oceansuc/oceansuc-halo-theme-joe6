@@ -3228,6 +3228,8 @@ spec:
           id: check_baidu_collect
           key: check_baidu_collect
           label: 显示百度手动提交入口
+          value: false
+          help: '开启后仅在文章页显示百度官方手动提交入口，不调用第三方代理，也不会在前端暴露 Token。'
         - $formkit: switch
           name: enable_console_theme
           id: enable_console_theme
