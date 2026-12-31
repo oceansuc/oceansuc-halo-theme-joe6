@@ -12,10 +12,10 @@
           th:title="${post.spec.title}"
           target="_blank"
           rel="noopener noreferrer"
-          th:if="${#strings.trim(post.spec.cover) != ''} or ${not #lists.isEmpty(theme.config.home.post_thumbnail)} or ${not #lists.isEmpty(theme.config.basic.random_img_api_url)}"
+          th:if="${#strings.trim(post.spec.cover) != '' or not #strings.isEmpty(theme.config.home.post_thumbnail) or (theme.config.basic.enable_random_img_api == true and not #strings.isEmpty(theme.config.basic.random_img_api_url))}"
         >
           <th:block
-            th:with="postCover = ${#lists.isEmpty(theme.config.home.post_thumbnail)? theme.config.basic.random_img_api_url+'?pageid='+post.metadata.name : theme.config.home.post_thumbnail}"
+            th:with="postCover = ${not #strings.isEmpty(theme.config.home.post_thumbnail) ? theme.config.home.post_thumbnail : (theme.config.basic.enable_random_img_api == true and not #strings.isEmpty(theme.config.basic.random_img_api_url) ? theme.config.basic.random_img_api_url+'?pageid='+post.metadata.name : '')}"
           >
             <img
               width="100%"
