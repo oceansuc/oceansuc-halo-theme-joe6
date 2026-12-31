@@ -1,4 +1,6 @@
 $(document).ready(function(){
+    const gridElement = document.querySelector('#image-grid');
+    if (!gridElement) return;
     const $grid = $('#image-grid').isotope({
         itemSelector: '.grid-item',
         percentPosition: true,
@@ -45,7 +47,7 @@ loadRealImages()
     const loadPageData = async function() {
         const url = baseUrl + '/photos/page/' + page;
         if(page>totalPage){
-            document.querySelector('.joe_loading').remove()
+            loadingIndicator?.remove()
             return
 
         }
@@ -75,15 +77,16 @@ loadRealImages()
 
     };
 
-    const observerForLoading = new IntersectionObserver(entries => {
-        if (entries[0].isIntersecting) {
-            loadPageData();
-        }
-    }, {
-        threshold: 1
-    });
-
-    observerForLoading.observe(loadingIndicator);
+    if (loadingIndicator) {
+        const observerForLoading = new IntersectionObserver(entries => {
+            if (entries[0]?.isIntersecting) {
+                loadPageData();
+            }
+        }, {
+            threshold: 1
+        });
+        observerForLoading.observe(loadingIndicator);
+    }
 
     $('.joe_photos__filter li').on('click', function() {
         const filterValue = $(this).attr('data-sjslink');
