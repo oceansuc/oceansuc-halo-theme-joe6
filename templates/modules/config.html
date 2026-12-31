@@ -134,7 +134,7 @@
                   generatedTextAvatarBase64 = Joe.generateTextAvatarImage(generatedTextAvatar);
                   src = generatedTextAvatarBase64;
                 } else {
-                  src = '/themes/theme-Joe3/assets/img/default_links_logo.png';
+                  src = '/themes/theme-Joe6/assets/img/default_links_logo.png';
                 }
               }
               break;
@@ -152,19 +152,19 @@
                   generatedTextAvatarBase64 = Joe.generateTextAvatarImage(generatedTextAvatar);
                   src = generatedTextAvatarBase64;
                 } else {
-                  src = '/themes/theme-Joe3/assets/img/peeps-avatar.png';
+                  src = '/themes/theme-Joe6/assets/img/peeps-avatar.png';
                 }
               }
               break;
             }
             case 'LoadFailedImg': {
               // 如果 src 是 LoadFailedImg 则使用加载失败的图片
-              src = target.dataset.errSrc || '/themes/theme-Joe3/assets/img/img_load_failed.jpg';
+              src = target.dataset.errSrc || '/themes/theme-Joe6/assets/img/img_load_failed.jpg';
               break;
             }
           }
 
-          const nowSrc = src || target.dataset.errSrc || '/themes/theme-Joe3/assets/img/Joe3.png';
+          const nowSrc = src || target.dataset.errSrc || '/themes/theme-Joe6/assets/img/Joe3.png';
           if (targetSrc === nowSrc) return;
 
           if (
@@ -185,7 +185,12 @@
             ' ,target.alt:',
             target.getAttribute('alt')
           );
-          target.setAttribute('onerror', null);
+          target.onerror = null;
+          target.removeAttribute('onerror');
+          if (!nowSrc || targetSrc === nowSrc) {
+            target.style.visibility = 'hidden';
+            return;
+          }
           target.setAttribute('src', nowSrc);
         },
         // 已经加载 transparent-placeholder.png 后替换图片
@@ -224,7 +229,7 @@
                   generatedTextAvatarBase64 = Joe.generateTextAvatarImage(generatedTextAvatar);
                   src = generatedTextAvatarBase64;
                 } else {
-                  src = '/themes/theme-Joe3/assets/img/default_links_logo.png';
+                  src = '/themes/theme-Joe6/assets/img/default_links_logo.png';
                 }
               }
               break;
@@ -239,7 +244,7 @@
                   generatedTextAvatarBase64 = Joe.generateTextAvatarImage(generatedTextAvatar);
                   src = generatedTextAvatarBase64;
                 } else {
-                  src = '/themes/theme-Joe3/assets/img/peeps-avatar.png';
+                  src = '/themes/theme-Joe6/assets/img/peeps-avatar.png';
                 }
               }
               break;
@@ -247,7 +252,7 @@
           }
 
           const nowSrc =
-            src || target.dataset.replaceSrc || '/themes/theme-Joe3/assets/img/Joe3.png';
+            src || target.dataset.replaceSrc || '/themes/theme-Joe6/assets/img/Joe3.png';
           if (targetSrc === nowSrc) return;
 
           if (
@@ -261,7 +266,8 @@
           }
 
           console.log('加载替换后的图片:', nowSrc, ' ,target.alt:', target.getAttribute('alt'));
-          target.setAttribute('onload', null);
+          target.onload = null;
+          target.removeAttribute('onload');
           target.setAttribute('src', nowSrc);
         },
         replaceAllTextAvatarImage: function () {
