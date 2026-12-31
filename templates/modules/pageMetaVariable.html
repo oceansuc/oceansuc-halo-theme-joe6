@@ -9,7 +9,7 @@
         metas_enable_collect_check: /*[[${#annotations.getOrDefault(singlePage, 'enable_collect_check', 'true')}]]*/ true,
         metas_use_raw_content: /*[[${#annotations.getOrDefault(singlePage, 'use_raw_content', 'false')}]]*/ false,
         metas_enable_comment: /*[[${#annotations.getOrDefault(singlePage, 'enable_comment', 'true')}]]*/ true,
-        metas_enable_toc: /*[[${#annotations.getOrDefault(singlePage, 'enable_comment', 'true')}]]*/ true,
+        metas_enable_toc: /*[[${#annotations.getOrDefault(singlePage, 'enable_toc', 'true')}]]*/ true,
         metas_toc_depth: /*[[${#annotations.getOrDefault(singlePage, 'toc_depth', 0)}]]*/ 0,
         // prettier-ignore
         metas_img_max_width: /*[[${#annotations.getOrDefault(singlePage, 'img_max_width', '100%')}]]*/ '100%',
@@ -21,6 +21,7 @@
         metas_enable_like: /*[[${#annotations.getOrDefault(singlePage, 'enable_like', 'true')}]]*/ true,
         metas_enable_fold_long_code: /*[[${#annotations.getOrDefault(singlePage, 'enable_fold_long_code', 'true')}]]*/ true,
       };
+      PageAttrs.metas_toc_depth = parseInt(PageAttrs.metas_toc_depth, 10) || 0;
     </script>
   </th:block>
 </html>
