@@ -164,6 +164,7 @@ spec:
             - value: false
               label: 分页
         - $formkit: switch
+          if: '$get(enable_index_list_ajax).value === true'
           name: enable_auto_ajax
           id: enable_auto_ajax
           key: enable_auto_ajax
