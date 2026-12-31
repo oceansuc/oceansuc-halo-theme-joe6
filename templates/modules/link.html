@@ -150,10 +150,12 @@
       as="style"
       th:href="${source_link+'/assets/css/min/responsive.min.css?v='+theme.spec.version}"
     />
-    <link
-      rel="stylesheet"
-      th:href="${source_link+'/assets/lib/fancybox/jquery.fancybox.min.css'}"
-    />
+    <th:block th:if="${htmlType == 'post' or htmlType == 'journals' or htmlType == 'sheet'}">
+      <link
+        rel="stylesheet"
+        th:href="${source_link+'/assets/lib/fancybox/jquery.fancybox.min.css'}"
+      />
+    </th:block>
     <link
       th:if="${theme.config.basic.comment_option == 'waline'} and ${#strings.trim(theme.config.basic.waline.waline_serverURL) !=''}"
       rel="stylesheet"
