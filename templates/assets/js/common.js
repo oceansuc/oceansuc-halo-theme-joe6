@@ -50,7 +50,7 @@ const commonContext = {
 	/* 加载条 */
 	loadingBar: {
 		show() {
-			if (!ThemeConfig.enable_loading_bar) return;
+			if (!ThemeConfig.enable_loading_bar || typeof NProgress === "undefined") return;
 			NProgress.configure({
 				easing: "ease",
 				speed: 500,
@@ -59,7 +59,7 @@ const commonContext = {
 			NProgress.start();
 		},
 		hide() {
-			if (!ThemeConfig.enable_loading_bar) return;
+			if (!ThemeConfig.enable_loading_bar || typeof NProgress === "undefined") return;
 			NProgress.done(true);
 		},
 	},
@@ -1050,7 +1050,13 @@ const commonContext = {
 		Object.keys(commonContext).forEach((c) => {
 			if (omits.includes(c)) return;
 			const initializer = commonContext[c];
-			if (typeof initializer === "function") initializer();
+			if (typeof initializer === "function") {
+				try {
+					initializer();
+				} catch (error) {
+					console.error(`[Joe6] 初始化 ${c} 失败：`, error);
+				}
+			}
 		});
 	});
 
@@ -1062,7 +1068,13 @@ const commonContext = {
 				(c) => {
 				if (c === "loadingBar") return;
 				const initializer = commonContext[c];
-				if (typeof initializer === "function") initializer();
+				if (typeof initializer === "function") {
+					try {
+						initializer();
+					} catch (error) {
+						console.error(`[Joe6] 延迟初始化 ${c} 失败：`, error);
+					}
+				}
 			}
 			);
 		}
