@@ -31,8 +31,6 @@ spec:
           label: 评论系统
           help: '选择使用的评论系统'
           options:
-            - value: default
-              label: 默认
             - value: waline
               label: Waline
         - $formkit: group
@@ -150,8 +148,8 @@ spec:
           id: mode_color_dark
           key: mode_color_dark
           label: 主题色（暗黑）
-          value: '#8AB4F8'
-          help: '暗黑主题色色值，默认#8AB4F8'
+          value: '#6D6969'
+          help: '暗黑主题色色值，默认#6D6969'
         - $formkit: switch
           value: false
           name: enable_background_light
@@ -683,7 +681,7 @@ spec:
           key: link_behavior
           label: 链接跳转行为（全局-内容区域）
           value: 'smart'
-          help: '智能模式：站内链接当前页打开，外链新标签打开；也可保留原有默认、当前页、新标签行为。仅作用于内容区域，不包含导航条和页脚。'
+          help: '智能模式：站内链接当前页打开，外链新标签打开。仅作用于内容区域，不包含导航条和页脚。'
           options:
             - value: smart
               label: 智能（站内当前页 / 外链新标签）
