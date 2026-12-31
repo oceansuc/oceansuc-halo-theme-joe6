@@ -208,7 +208,7 @@ const commonContext = {
 	/* 百度手动提交入口：不通过第三方代理检查或转发 Token */
 	initBaidu() {
 		if (!ThemeConfig.check_baidu_collect || !$("#joe_baidu_record").length) return;
-		const submitUrl = `https://ziyuan.baidu.com/linksubmit/url?sitename=${encodeURIComponent(ThemeConfig.blog_url)}`;
+		const submitUrl = `https://ziyuan.baidu.com/linksubmit/url?sitename=${encodeURIComponent(window.location.href)}`;
 		$("#joe_baidu_record").html(
 			`<a target="_blank" href="${submitUrl}" rel="noopener noreferrer nofollow" style="color: #1A73E8">提交百度收录</a>`
 		);
