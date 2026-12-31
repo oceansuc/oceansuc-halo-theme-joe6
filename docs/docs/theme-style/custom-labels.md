@@ -192,7 +192,7 @@
 
 
 ```HTML
-<joe-dplayer src="https://stream7.iqilu.com/10339/upload_transcode/202002/17/20200217101826WjyFCbUXQ2.mp4"></joe-dplyer>
+<joe-dplayer src="https://stream7.iqilu.com/10339/upload_transcode/202002/17/20200217101826WjyFCbUXQ2.mp4"></joe-dplayer>
 ```
 
 ## Bilibili 视频
@@ -226,10 +226,10 @@
 
 ```HTML
 <joe-mp3
-  name="天生狂野-柴古唐斯主题曲"
-  url="https://bbchin.com/upload/2022/04/%E5%A4%A9%E7%94%9F%E7%8B%82%E9%87%8E-%E6%9F%B4%E5%8F%A4%E5%94%90%E6%96%AF%E4%B8%BB%E9%A2%98%E6%9B%B2.mp3"
+  name="示例音频"
+  url="https://example.com/audio.mp3"
   theme="red"
-  cover="https://bbchin.com/upload/2022/04/cgts.png"
+  cover="https://example.com/cover.jpg"
   autoplay></joe-mp3>
 ```
 
@@ -245,6 +245,6 @@
 
 ### 提示注意事项
 
-> 以上大部分为 webcomponents 组件，且仅在使用 halo-theme-joe3.0 主题时才能生效，请根据实际情况使用。
+> 以上大部分为 webcomponents 组件，且仅在使用 Joe6 主题时才能生效，请根据实际情况使用。
 >
-> 组件定义文件见主题目录下的 assets/js/custom.js。
+> 组件定义文件见主题目录下的 templates/assets/js/custom.js。
