@@ -22,25 +22,13 @@ jobs:
         run: |
           set -euo pipefail
           git clone --depth 1 --branch main https://github.com/jiewenhuang/halo-theme-joe3.0.git /tmp/joe3
-          rsync -a --delete --exclude='.git' /tmp/joe3/ ./
-          mkdir -p .github/workflows
-          cat > .github/workflows/bootstrap.yml <<'EOF'
-          name: Bootstrap Joe6 from Joe3
-          on:
-            push:
-              branches: [main]
-          permissions:
-            contents: write
-          jobs:
-            bootstrap:
-              if: "!contains(github.event.head_commit.message, '[skip joe6 bootstrap]')"
-              runs-on: ubuntu-latest
-              steps:
-                - uses: actions/checkout@v4
-                - run: echo "Joe6 source import completed."
-          EOF
+
+          # Import source files without touching this repository's workflow files.
+          rsync -a --delete --exclude='.git' --exclude='.github/workflows/' /tmp/joe3/ ./
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
+          git reset -- .github/workflows
           git commit -m "chore: import upstream Joe3 source [skip joe6 bootstrap]"
           git push origin HEAD:main
