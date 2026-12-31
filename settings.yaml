@@ -685,8 +685,6 @@ spec:
           options:
             - value: smart
               label: 智能（站内当前页 / 外链新标签）
-            - value: default
-              label: 默认
             - value: current
               label: 当前页
             - value: new
