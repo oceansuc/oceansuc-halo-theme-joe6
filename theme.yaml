@@ -11,7 +11,7 @@ spec:
   author:
     name: Jiewenhuang
     website: 'https://www.jiewen.run'
-  description: Halo 2.0主题 Joe3
+  description: 基于 Joe3.0 的 Halo 主题升级维护版
   logo: 'https://wmimg.com/i/70/2023/08/64d3c41d5bde2.webp'
   homepage: 'https://www.jiewen.run'
   repo: 'https://github.com/oceansuc/oceansuc-halo-theme-joe6'
