@@ -9,7 +9,12 @@
     <!--    <th:block th:replace="~{modules/postMetaVariable :: postSetting}" />-->
     <!--    </th:block>-->
     <link rel="shortcut icon" size="32x32" th:href="${site.favicon}" />
-    <link rel="canonical" th:href="${site.url}" />
+    <link rel="preconnect" href="https://at.alicdn.com" crossorigin />
+    <link rel="canonical" th:if="${htmlType == 'index'}" th:href="${site.url}" />
+    <link rel="canonical" th:if="${htmlType == 'post'}" th:href="@{${site.url + post.status.permalink}}" />
+    <link rel="canonical" th:if="${htmlType == 'category'}" th:href="@{${site.url + category.status.permalink}}" />
+    <link rel="canonical" th:if="${htmlType == 'tag'}" th:href="@{${site.url + tag.status.permalink}}" />
+    <link rel="canonical" th:if="${htmlType == 'sheet'}" th:href="@{${site.url + singlePage.status.permalink}}" />
     <link rel="apple-touch-icon" sizes="180x180" th:href="${site.favicon}" />
     <th:block th:replace="~{modules/key_css :: key_css}" />
     <th:block th:if="${theme.config.theme.enable_loading_bar}">
