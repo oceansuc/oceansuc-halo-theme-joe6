@@ -2,9 +2,9 @@ import { defineConfig } from 'vitepress'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
-  title: "Halo-theme-Joe3",
-  description: "Halo-theme-Joe3 base docs",
-  base: '/theme-Joe3/',
+  title: "Halo Theme Joe6",
+  description: "Joe6 Halo theme documentation",
+  base: '/theme-Joe6/',
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
     search: {
@@ -12,14 +12,14 @@ export default defineConfig({
     },
     nav: [
       { text: 'Home', link: '/' },
-      { text: 'Demo', link: 'https://www.jiewen.run/?preview-theme=theme-Joe3' }
+      { text: 'Demo', link: 'https://github.com/oceansuc/oceansuc-halo-theme-joe6' }
     ],
 
     sidebar: [
       {
         text: '开始',
         items: [
-          { text: '介绍', link: '/guide/what-is-joe3' },
+          { text: '介绍', link: '/guide/what-is-joe6' },
         ],
         collapsible: true,
         collapsed: true
@@ -35,14 +35,14 @@ export default defineConfig({
     ],
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/jiewenhuang/halo-theme-joe3.0' }
+      { icon: 'github', link: 'https://github.com/oceansuc/oceansuc-halo-theme-joe6' }
     ],
     editLink: {
       pattern: ({ filePath }) => {
         if (filePath.startsWith('packages/')) {
-          return `https://github.com/jiewenhuang/halo-theme-joe3.0/tree/main/docs/docs/${filePath}`
+          return `https://github.com/oceansuc/oceansuc-halo-theme-joe6/tree/main/docs/docs/${filePath}`
         } else {
-          return `https://github.com/jiewenhuang/halo-theme-joe3.0/tree/main/docs/docs/${filePath}`
+          return `https://github.com/oceansuc/oceansuc-halo-theme-joe6/tree/main/docs/docs/${filePath}`
         }
       }
     },
