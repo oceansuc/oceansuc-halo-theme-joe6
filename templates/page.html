@@ -89,7 +89,6 @@
                   th:if="${#annotations.getOrDefault(singlePage, 'enable_read_limit', 'false') == 'true' && (#authentication.name == 'anonymousUser' || contributor.name != #authentication.name)}"
                   th:with="authenticationDisplayName=${#authentication.name == 'anonymousUser' ? '游客' : contributorFinder.getContributor(#authentication.name).displayName}"
                 >
-                  >
                   <joe-read-limited
                     th:username="${#authentication.name}"
                     th:display-name="${authenticationDisplayName}"
