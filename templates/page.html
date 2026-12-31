@@ -51,20 +51,7 @@
                           >[[${#dates.format(singlePage.spec.publishTime,'yyyy-MM-dd')}]]</span
                         >
                         <span class="line">/</span>
-                        <th:block
-                          th:if="${theme.config.basic.comment_option == 'default'} or ${#strings.trim(theme.config.basic.waline.waline_serverURL) ==''}"
-                        >
-                          <span class="text">[[${singlePage.stats.comment}]] 评论</span>
-                        </th:block>
-                        <th:block
-                          th:if="${theme.config.basic.comment_option == 'waline'} and ${#strings.trim(theme.config.basic.waline.waline_serverURL) !=''}"
-                        >
-                          <span
-                            class="text waline-comment-count"
-                            th:data-path="@{${singlePage.status.permalink}}"
-                            >0</span
-                          >&nbsp;评论
-                        </th:block>
+                        <span class="text">[[${singlePage.stats.comment}]] 评论</span>
                         <span class="line">/</span>
                         <span class="text">[[${singlePage.stats.visit}]] 阅读</span>
                         <span class="line">/</span>
@@ -108,7 +95,7 @@
                     th:display-name="${authenticationDisplayName}"
                     th:comment-name="${singlePage.metadata.name}"
                     th:comment-kind="SinglePage"
-                    th:comment-plugin="${(theme.config.basic.comment_option == 'default' || #strings.trim(theme.config.basic.waline.waline_serverURL) =='') ? 'CommentWidgetPlugin' : 'WalinePlugin'}"
+                    th:comment-plugin="'CommentWidgetPlugin'"
                   ></joe-read-limited>
                 </th:block>
               </article>
