@@ -18,18 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10.26.0
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: pnpm
+
+      - name: Setup pnpm
+        run: npm install --global pnpm@10.26.0
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -40,23 +38,23 @@ jobs:
       - name: Verify Halo package
         shell: bash
         run: |
-          VERSION="$(sed -n "s/^[[:space:]]*version:[[:space:]]*['\"]\\?\\([^'\"]*\\)['\"]\\?[[:space:]]*$/\\1/p" theme.yaml | head -n1)"
-          PACKAGE="dist/theme-Joe6-\${VERSION}.zip"
+          VERSION="$(awk '$1 == "version:" { gsub(/["\047]/, "", $2); print $2; exit }' theme.yaml)"
+          PACKAGE="dist/theme-Joe6-${VERSION}.zip"
           test -n "$VERSION"
-          test -f "$PACKAGE"
+          test -s "$PACKAGE"
           unzip -t "$PACKAGE"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "PACKAGE=$PACKAGE" >> "$GITHUB_ENV"
 
       - name: Publish GitHub Release
         env:
-          GH_TOKEN: \${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="v\${VERSION}"
+          TAG="v${VERSION}"
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG already exists; no duplicate release created."
           else
             gh release create "$TAG" "$PACKAGE" \
-              --title "Joe6 \${VERSION}" \
+              --title "Joe6 ${VERSION}" \
               --generate-notes
           fi
